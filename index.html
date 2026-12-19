@@ -354,6 +354,103 @@ html body .hero.hg .hg__sub{margin:22px auto 0;max-width:34em}
 html body .hero.hg .hg__marcas{justify-content:center}
 html body .hero.hg .hg__marcas-t{text-align:left}
 </style>
+<style id="bn-css">
+/* ===== capa em banner (cantos chanfrados) + newsletter — monocromático obsidiana ===== */
+html body .hero.bn{position:relative;height:auto;min-height:0;display:block;overflow:visible;isolation:isolate;
+  padding:clamp(96px,13vh,128px) var(--pad) clamp(28px,5vh,56px);background:#050506}
+.hero.bn::before,.nl::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background-image:radial-gradient(rgba(255,255,255,.075) 1px,transparent 1.2px);background-size:22px 22px;
+  -webkit-mask-image:linear-gradient(180deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(180deg,transparent,#000 12%,#000 88%,transparent)}
+.bn__card{--c:clamp(26px,4.2vw,64px);--mx:50%;--my:0%;position:relative;max-width:1180px;margin:0 auto;min-height:clamp(420px,58vh,540px);
+  display:grid;place-items:center;padding:clamp(56px,9vh,92px) clamp(24px,5vw,64px);
+  clip-path:polygon(var(--c) 0,calc(100% - var(--c)) 0,100% var(--c),100% calc(100% - var(--c)),calc(100% - var(--c)) 100%,var(--c) 100%,0 calc(100% - var(--c)),0 var(--c));
+  background:radial-gradient(420px 260px at var(--mx) var(--my),rgba(255,255,255,.55),transparent 70%),
+             linear-gradient(180deg,rgba(235,238,245,.42),rgba(200,204,214,.12) 34%,rgba(200,204,214,.07) 70%,rgba(235,238,245,.22));
+  opacity:0;transform:translateY(18px) scale(.985);transition:opacity 1.1s cubic-bezier(.2,.8,.2,1),transform 1.3s cubic-bezier(.2,.8,.2,1)}
+.bn__card::before{content:"";position:absolute;inset:1px;z-index:0;
+  clip-path:polygon(var(--c) 0,calc(100% - var(--c)) 0,100% var(--c),100% calc(100% - var(--c)),calc(100% - var(--c)) 100%,var(--c) 100%,0 calc(100% - var(--c)),0 var(--c));
+  background:radial-gradient(80% 70% at 50% -10%,#1b1b1e 0%,#0d0d0f 55%,#09090a 100%)}
+.bn.on .bn__card{opacity:1;transform:none}
+.bn__fundo{position:absolute;inset:1px;z-index:0;overflow:hidden;pointer-events:none;
+  clip-path:polygon(var(--c) 0,calc(100% - var(--c)) 0,100% var(--c),100% calc(100% - var(--c)),calc(100% - var(--c)) 100%,var(--c) 100%,0 calc(100% - var(--c)),0 var(--c))}
+.bn__fundo i{position:absolute;display:block}
+.bn__grade{inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:44px 44px;background-position:center top;
+  -webkit-mask-image:radial-gradient(75% 85% at 50% 30%,#000,transparent 85%);mask-image:radial-gradient(75% 85% at 50% 30%,#000,transparent 85%)}
+.bn__feixe{left:50%;top:-2%;width:min(760px,92%);height:105%;transform:translateX(-50%);
+  background:linear-gradient(180deg,rgba(255,255,255,.30),rgba(255,255,255,.10) 38%,transparent 82%);
+  clip-path:polygon(41% 0,59% 0,100% 100%,0 100%);filter:blur(26px);mix-blend-mode:screen;opacity:0;transition:opacity 1.6s ease .5s;animation:bnRespira 7s ease-in-out infinite}
+.bn.on .bn__feixe{opacity:1}
+@keyframes bnRespira{0%,100%{filter:blur(26px) brightness(1)}50%{filter:blur(30px) brightness(1.18)}}
+.bn__lamp{left:50%;top:0;width:min(200px,30%);height:3px;transform:translateX(-50%);border-radius:0 0 50% 50%;
+  background:linear-gradient(90deg,transparent,#fff 30%,#fff 70%,transparent);box-shadow:0 0 18px 4px rgba(255,255,255,.55),0 0 60px 18px rgba(255,255,255,.18)}
+.bn__poeira{inset:0;background-image:radial-gradient(1px 1px at 47% 22%,rgba(255,255,255,.55),transparent),radial-gradient(1px 1px at 55% 35%,rgba(255,255,255,.4),transparent),radial-gradient(1px 1px at 51% 48%,rgba(255,255,255,.35),transparent),radial-gradient(1.5px 1.5px at 44% 40%,rgba(255,255,255,.3),transparent),radial-gradient(1px 1px at 58% 18%,rgba(255,255,255,.45),transparent),radial-gradient(1px 1px at 49% 60%,rgba(255,255,255,.25),transparent);
+  animation:bnPoeira 14s linear infinite;opacity:.8}
+@keyframes bnPoeira{from{transform:translateY(0)}to{transform:translateY(-40px)}}
+.bn__cantos{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;overflow:visible}
+.bn__cantos path{fill:none;stroke:rgba(255,255,255,.16);stroke-width:1;vector-effect:non-scaling-stroke}
+.bn__in{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;text-align:center}
+.bn__marca{display:inline-flex;align-items:center;gap:14px}
+.bn__marca img{display:block;height:clamp(34px,3.6vw,44px);width:auto;filter:drop-shadow(0 6px 14px rgba(0,0,0,.6))}
+.bn__marca img.bn__nome{height:clamp(16px,1.6vw,20px)}
+.bn__div{display:block;width:1px;height:clamp(30px,5vh,44px);margin:clamp(20px,3vh,28px) 0;background:linear-gradient(180deg,transparent,rgba(255,255,255,.7),transparent);transform-origin:top}
+html body .hero.bn h1.bn__h{margin:0;font:200 clamp(2.1rem,4.6vw,3.9rem)/1.12 "Geist","Inter","Helvetica Neue",Arial,sans-serif!important;letter-spacing:-.025em!important;color:#f6f6f7!important;text-transform:none!important;text-shadow:none!important;-webkit-text-stroke:0!important;transform:none!important;text-wrap:balance}
+.bn__ln{display:block;overflow:hidden;padding-bottom:.06em}
+.bn__ln>span{display:block}
+.bn__sub{margin:clamp(14px,2vh,20px) 0 0;max-width:36em;font:300 clamp(14px,1.15vw,16.5px)/1.6 "Inter","Helvetica Neue",Arial,sans-serif;letter-spacing:.01em;color:#a3a3aa}
+.bn__btn{position:relative;overflow:hidden;margin-top:clamp(26px,4vh,38px);display:inline-flex;align-items:center;gap:10px;padding:12px 22px;border:0;border-radius:999px;cursor:pointer;
+  font:500 14.5px/1 "Inter","Helvetica Neue",Arial,sans-serif;letter-spacing:.01em;color:#0a0a0b;background:#fff;
+  box-shadow:0 0 0 1px rgba(255,255,255,.6),0 10px 30px -10px rgba(255,255,255,.35),inset 0 -2px 6px rgba(0,0,0,.08);transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s ease}
+.bn__btn::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.9) 50%,transparent 65%),linear-gradient(105deg,transparent 40%,rgba(0,0,0,.06) 50%,transparent 60%);transform:translateX(-120%);transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.bn__btn:hover{transform:translateY(-2px);box-shadow:0 0 0 1px #fff,0 16px 40px -12px rgba(255,255,255,.5)}
+.bn__btn:hover::after{transform:translateX(120%)}
+.bn__seta{display:inline-block;font-size:15px;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.bn__btn:hover .bn__seta{transform:translate(2px,-2px)}
+.bn__btn:focus-visible,.nl__btn:focus-visible{outline:2px solid #fff;outline-offset:4px}
+/* entrada em sequência */
+.bn-rv{opacity:0;transform:translateY(14px);transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1);transition-delay:var(--d,0s)}
+.bn__ln.bn-rv{opacity:1;transform:none}.bn__ln.bn-rv>span{transform:translateY(105%);transition:transform 1.1s cubic-bezier(.16,1,.3,1);transition-delay:var(--d,0s)}
+.bn__div.bn-rv{transform:scaleY(0);opacity:1}
+.bn.on .bn-rv{opacity:1;transform:none}.bn.on .bn__ln.bn-rv>span{transform:none}
+/* newsletter */
+html body .ln.nl{display:block;position:relative;isolation:isolate;padding:clamp(56px,9vh,96px) var(--pad) clamp(72px,10vh,110px);background:linear-gradient(180deg,#050506 0%,#050506 62%,var(--bg) 100%)}
+.nl__grid{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(36px,6vw,96px);align-items:start}
+.nl__lab{display:block;margin:0 0 18px;font:500 11.5px/1.2 "Inter","Helvetica Neue",Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#8b8b92}
+.nl__h{margin:0;font:200 clamp(1.9rem,3.4vw,2.9rem)/1.18 "Geist","Inter","Helvetica Neue",Arial,sans-serif;letter-spacing:-.02em;color:#f4f4f5}
+.nl__form{padding-top:4px}
+.nl__linha{display:flex;gap:12px;align-items:stretch}
+.nl__campo{flex:1;min-width:0;height:50px;padding:0 18px;border-radius:12px;border:1px solid rgba(255,255,255,.1);
+  background:linear-gradient(180deg,#121214,#0d0d0f);color:#f4f4f5;font:400 15px "Inter","Helvetica Neue",Arial,sans-serif;letter-spacing:.01em;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.04);transition:border-color .25s ease,box-shadow .25s ease}
+.nl__campo::placeholder{color:#6f6f77}
+.nl__campo:hover{border-color:rgba(255,255,255,.18)}
+.nl__campo:focus{outline:none;border-color:rgba(255,255,255,.45);box-shadow:0 0 0 4px rgba(255,255,255,.06),inset 0 1px 0 rgba(255,255,255,.04)}
+.nl__campo[aria-invalid=true]{border-color:rgba(255,120,120,.6)}
+.nl__btn{flex:none;height:50px;padding:0 22px;border:0;border-radius:999px;cursor:pointer;display:inline-flex;align-items:center;gap:9px;
+  font:500 14.5px/1 "Inter","Helvetica Neue",Arial,sans-serif;color:#0a0a0b;background:#fff;box-shadow:0 10px 30px -12px rgba(255,255,255,.4);transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s ease}
+.nl__btn span{transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.nl__btn:hover{transform:translateY(-2px);box-shadow:0 16px 36px -12px rgba(255,255,255,.55)}
+.nl__btn:hover span{transform:translate(2px,-2px)}
+.nl__nota{margin:16px 0 0;max-width:30em;font:400 12.5px/1.6 "Inter","Helvetica Neue",Arial,sans-serif;color:#75757c}
+.nl__nota.ok{color:#d9d9dd}.nl__nota.erro{color:#ff9b9b}
+.nl-rv{opacity:0;transform:translateY(18px);transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1);transition-delay:var(--d,0s)}
+.nl.on .nl-rv{opacity:1;transform:none}
+@media (max-width:860px){.nl__grid{grid-template-columns:1fr}}
+@media (max-width:560px){.bn__card{--c:22px;min-height:0;padding:64px 22px 56px}.nl__linha{flex-direction:column}.nl__campo{flex:none;width:100%}.nl__btn{justify-content:center}.bn__h br{display:none}}
+/* tema claro */
+html[data-theme=light] body .hero.bn{background:#f4f4f5}html[data-theme=light] body .ln.nl{background:linear-gradient(180deg,#f4f4f5 62%,var(--bg))}
+html[data-theme=light] .hero.bn::before,html[data-theme=light] .nl::before{background-image:radial-gradient(rgba(0,0,0,.09) 1px,transparent 1.2px)}
+html[data-theme=light] .bn__card{background:linear-gradient(180deg,rgba(0,0,0,.22),rgba(0,0,0,.08) 40%,rgba(0,0,0,.14))}
+html[data-theme=light] .bn__card::before{background:radial-gradient(80% 70% at 50% -10%,#ffffff,#f1f1f3 60%,#ebebee)}
+html[data-theme=light] .bn__feixe,html[data-theme=light] .bn__lamp,html[data-theme=light] .bn__poeira{display:none}
+html[data-theme=light] .bn__grade{background-image:linear-gradient(rgba(0,0,0,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(0,0,0,.05) 1px,transparent 1px)}
+html[data-theme=light] .bn__cantos path{stroke:rgba(0,0,0,.18)}
+html[data-theme=light] body .hero.bn h1.bn__h,html[data-theme=light] .nl__h{color:#0d0d0f!important}
+html[data-theme=light] .bn__marca img.bn__nome{filter:invert(1)}
+html[data-theme=light] .bn__sub{color:#55555c}html[data-theme=light] .bn__div{background:linear-gradient(180deg,transparent,rgba(0,0,0,.5),transparent)}
+html[data-theme=light] .bn__btn,html[data-theme=light] .nl__btn{background:#0d0d0f;color:#fff;box-shadow:0 10px 30px -12px rgba(0,0,0,.4)}
+html[data-theme=light] .nl__campo{background:#fff;color:#0d0d0f;border-color:rgba(0,0,0,.14)}
+@media (prefers-reduced-motion:reduce){.bn__card,.bn-rv,.bn__ln.bn-rv>span,.nl-rv,.bn__feixe{transition:none!important;opacity:1!important;transform:none!important}.bn__feixe,.bn__poeira{animation:none}}
+</style>
 </head>
 <body>
 <div id="bi" aria-label="Introdução">
@@ -390,32 +487,36 @@ html body .hero.hg .hg__marcas-t{text-align:left}
 </nav>
 
 <main id="conteudo">
-  <div class="pin">
-    <section class="hero hg" id="inicio" aria-labelledby="hero-title">
-      <div class="hf" aria-hidden="true"><div class="hf__aco"></div><div class="hf__feixe"><i></i><b></b></div><div class="hf__lamp"></div><div class="hf__luz"></div><div class="hf__veu"></div></div>
-      <div class="hl">
-        <div class="hl__logo" id="hl-logo"><span class="hl__aura" aria-hidden="true"><i></i><i></i></span><span class="hl__cartao" id="hl-cartao"><img src="img/logo-3d.webp" alt="Logo da Branco: tubarão em 3D" width="609" height="720" decoding="async"><span class="hl__brilho" aria-hidden="true"></span><span class="hl__luztopo" aria-hidden="true"></span></span></div>
-        <div class="hl__linha" aria-hidden="true"><i class="hl__fio"></i></div>
-        <div class="hl__lado hl__lado--e">
-          <h1 id="hero-title" class="hg__h">Imagine sem limites.<br><span>Nós tornamos possível.</span></h1>
-          <p class="hg__sub">Sites profissionais, vídeos de divulgação e gestão de tráfego pago para apresentar seu negócio, valorizar sua marca e aproximar novos clientes.</p>
-        </div>
-        <div class="hl__lado hl__lado--d">
-          <div class="hg__marcas"><span class="hg__marcas-t">Ferramentas<br>que eu uso</span><ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>GitHub</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.5088 16.8447c.1475-.5068.0908-.9707-.1553-1.3154-.2246-.3164-.6045-.499-1.0615-.5205l-8.6592-.1123a.1559.1559 0 0 1-.1333-.0713c-.0283-.042-.0351-.0986-.021-.1553.0278-.084.1123-.1484.2036-.1562l8.7359-.1123c1.0351-.0489 2.1601-.8868 2.5537-1.9136l.499-1.3013c.0215-.0561.0293-.1128.0147-.168-.5625-2.5463-2.835-4.4453-5.5499-4.4453-2.5039 0-4.6284 1.6177-5.3876 3.8614-.4927-.3658-1.1187-.5625-1.794-.499-1.2026.119-2.1665 1.083-2.2861 2.2856-.0283.31-.0069.6128.0635.894C1.5683 13.171 0 14.7754 0 16.752c0 .1748.0142.3515.0352.5273.0141.083.0844.1475.1689.1475h15.9814c.0909 0 .1758-.0645.2032-.1553l.12-.4268zm2.7568-5.5634c-.0771 0-.1611 0-.2383.0112-.0566 0-.1054.0415-.127.0976l-.3378 1.1744c-.1475.5068-.0918.9707.1543 1.3164.2256.3164.6055.498 1.0625.5195l1.8437.1133c.0557 0 .1055.0263.1329.0703.0283.043.0351.1074.0214.1562-.0283.084-.1132.1485-.204.1553l-1.921.1123c-1.041.0488-2.1582.8867-2.5527 1.914l-.1406.3585c-.0283.0713.0215.1416.0986.1416h6.5977c.0771 0 .1474-.0489.169-.126.1122-.4082.1757-.837.1757-1.2803 0-2.6025-2.125-4.727-4.7344-4.727"/></svg>Cloudflare</li></ul></div>
-        </div>
+  <section class="hero bn" id="inicio" aria-labelledby="hero-title">
+    <div class="bn__card" id="bn-card">
+      <div class="bn__fundo" aria-hidden="true"><i class="bn__grade"></i><i class="bn__feixe"></i><i class="bn__lamp"></i><i class="bn__poeira"></i></div>
+      <svg class="bn__cantos" viewBox="0 0 1000 400" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M6 70 V38 L38 6 H120"/><path d="M880 6 H962 L994 38 V70"/><path d="M6 330 V362 L38 394 H120"/><path d="M880 394 H962 L994 362 V330"/>
+      </svg>
+      <div class="bn__in">
+        <div class="bn__marca bn-rv"><img src="img/logo-3d.webp" width="44" height="52" alt="" decoding="async"><img class="bn__nome" src="img/branco-3d.webp" width="459" height="96" alt="BRANCO" decoding="async"></div>
+        <span class="bn__div bn-rv" aria-hidden="true"></span>
+        <h1 id="hero-title" class="bn__h"><span class="bn__ln bn-rv"><span>Imagine sem limites.</span></span><span class="bn__ln bn-rv"><span>Nós tornamos possível.</span></span></h1>
+        <p class="bn__sub bn-rv">Sites profissionais, vídeos e tráfego pago para destacar seu negócio.</p>
+        <button class="bn__btn bn-rv" type="button" data-open><span class="bn__seta" aria-hidden="true">↗</span>Começar Projeto</button>
       </div>
+    </div>
+  </section>
 
-    </section>
-    <div class="pin__space" aria-hidden="true"></div>
-  </div>
-
-  <section class="ln" aria-label="Do código à tela">
-    <div class="ln__linha" aria-hidden="true"><i class="hl__fio"></i></div>
-    <div class="ln__video"><span class="hl__pt"></span>
-      <div class="hg__video">
-        <video id="hg-video" src="video/branco-saas-18s-pb.mp4" poster="img/video-capa.webp" preload="none" playsinline controls aria-label="Vídeo de apresentação da Branco"></video>
-        <button class="hg__play" id="hg-play" type="button"><span aria-hidden="true">▶</span> Play</button>
+  <section class="ln nl" id="newsletter" aria-labelledby="nl-title">
+    <div class="nl__grid">
+      <div class="nl__esq">
+        <p class="nl__lab nl-rv">Inscreva-se na nossa newsletter</p>
+        <h2 id="nl-title" class="nl__h nl-rv">O melhor sobre sites,<br>vídeos e tráfego pago,<br>direto na sua caixa de entrada.</h2>
       </div>
+      <form class="nl__form nl-rv" id="nl-form" novalidate>
+        <label class="nl__lab" for="nl-email">E-mail</label>
+        <div class="nl__linha">
+          <input class="nl__campo" id="nl-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="Seu melhor e-mail" required>
+          <button class="nl__btn" type="submit">Inscrever-se <span aria-hidden="true">↗</span></button>
+        </div>
+        <p class="nl__nota" id="nl-nota" aria-live="polite">Ao se inscrever você concorda em receber novidades, insights de marketing e atualizações da BRANCO. Sem spam.</p>
+      </form>
     </div>
   </section>
 
@@ -1651,14 +1752,6 @@ html[data-theme=light] .hg__btn--claro{background:#0e0e10;color:#fff;border-colo
 @media (max-width:900px){.hg__grade{grid-template-columns:1fr}.hg__arte{max-width:340px;order:-1}.hero.hg{padding-top:100px}}
 @media (prefers-reduced-motion:reduce){.hg__tunel img{animation:none}}
 </style>
-<script id="hg-js">
-/* vídeo da capa: só carrega quando a pessoa aperta Play */
-(function(){
-  var v=document.getElementById('hg-video'), b=document.getElementById('hg-play'); if(!v||!b) return;
-  v.controls=false;
-  b.addEventListener('click',function(){ v.closest('.hg__video').classList.add('tocando'); v.controls=true; v.muted=false; v.play().catch(function(){v.muted=true;v.play();}); });
-})();
-</script>
 <style id="hl-css">
 /* ===== capa: logo no centro + linha de luz ligando ao resto do site ===== */
 .hero.hg{background:radial-gradient(50% 40% at 50% 18%,rgba(255,255,255,.06),transparent 70%),var(--bg);padding-top:clamp(96px,12vh,130px)}
@@ -1864,7 +1957,7 @@ html[data-theme=light] .tbl .p{stroke:#111;filter:none}html[data-theme=light] .t
 /* linha de conexão: passa por todas as seções, como um circuito, e acende com a rolagem */
 (function(){
   var main=document.getElementById('conteudo'); if(!main) return;
-  var secs=[].slice.call(main.querySelectorAll(':scope > section')).filter(function(s){return !s.classList.contains('ln')});
+  var secs=[].slice.call(main.querySelectorAll(':scope > section')).filter(function(s){return !s.classList.contains('ln')&&!s.classList.contains('bn')});
   var ct=document.getElementById('redes'); if(ct) secs.push(ct);
   if(secs.length<2) return;
   var NS='http://www.w3.org/2000/svg', svg=document.createElementNS(NS,'svg'); svg.setAttribute('class','fio'); svg.setAttribute('aria-hidden','true');
@@ -2450,4 +2543,32 @@ html[data-theme=light] .tb--e .tb__vidro{background:linear-gradient(150deg,rgba(
 </script>
 
 
+<script id="bn-js">
+/* capa em banner: entrada em sequência depois da intro, borda que acompanha o mouse; newsletter */
+(function(){
+  var hero=document.getElementById('inicio'), card=document.getElementById('bn-card'); if(!hero||!card) return;
+  [].forEach.call(hero.querySelectorAll('.bn-rv'),function(el,i){el.style.setProperty('--d',(.25+i*.12).toFixed(2)+'s')});
+  (function abre(){ var bi=document.getElementById('bi'); if(!window.__introDone&&bi&&bi.className!=='gone'){setTimeout(abre,120);return;} requestAnimationFrame(function(){hero.classList.add('on')}); })();
+  if(matchMedia('(hover:hover)').matches){
+    var raf=0,x=50,y=0;
+    card.addEventListener('pointermove',function(e){var r=card.getBoundingClientRect();x=(e.clientX-r.left)/r.width*100;y=(e.clientY-r.top)/r.height*100;
+      if(!raf) raf=requestAnimationFrame(function(){raf=0;card.style.setProperty('--mx',x.toFixed(1)+'%');card.style.setProperty('--my',y.toFixed(1)+'%');});});
+    card.addEventListener('pointerleave',function(){card.style.setProperty('--mx','50%');card.style.setProperty('--my','0%');});
+  }
+  var nl=document.getElementById('newsletter');
+  if(nl){
+    [].forEach.call(nl.querySelectorAll('.nl-rv'),function(el,i){el.style.setProperty('--d',(i*.12).toFixed(2)+'s')});
+    if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){nl.classList.add('on');io.disconnect();}})},{threshold:.2});io.observe(nl);} else nl.classList.add('on');
+    var f=document.getElementById('nl-form'), c=document.getElementById('nl-email'), nota=document.getElementById('nl-nota'), txt=nota.textContent;
+    c.addEventListener('input',function(){c.removeAttribute('aria-invalid');nota.className='nl__nota';nota.textContent=txt;});
+    f.addEventListener('submit',function(e){
+      e.preventDefault(); var v=c.value.trim();
+      if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)){c.setAttribute('aria-invalid','true');nota.className='nl__nota erro';nota.textContent='Digite um e-mail válido para se inscrever.';c.focus();return;}
+      var msg='Olá! Quero receber a newsletter da Branco. Meu e-mail: '+v;
+      window.open('https://wa.me/5541998999574?text='+encodeURIComponent(msg),'_blank','noopener');
+      nota.className='nl__nota ok'; nota.textContent='Quase lá! Confirme sua inscrição na conversa do WhatsApp que abrimos.'; f.reset();
+    });
+  }
+})();
+</script>
 </body></html>
