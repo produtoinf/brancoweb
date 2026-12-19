@@ -332,15 +332,16 @@ html[data-theme=light] .nl__campo{background:#fff;color:#0d0d0f;border-color:rgb
 @media (prefers-reduced-motion:reduce){.nl-rv{transition:none!important;opacity:1!important;transform:none!important}}
 </style>
 <style id="hx-css">
+@font-face{font-family:"Inter Branco";src:url("fonts/Inter-ExtraLight.woff2") format("woff2");font-weight:200;font-style:normal;font-display:swap}
 .hx__h .wd{display:inline-block;white-space:nowrap}
 /* ===== início: título que decodifica como código + painel do app em perspectiva 3D ===== */
 html body .hero.hx{position:relative;height:auto;min-height:0;display:block;overflow:hidden;isolation:isolate;
-  padding:clamp(112px,15vh,150px) 0 0;background:radial-gradient(70% 55% at 70% 0%,#17171a 0%,#0b0b0c 55%,#070708 100%)}
+  padding:clamp(84px,11vh,112px) 0 0;background:radial-gradient(70% 55% at 70% 0%,#17171a 0%,#0b0b0c 55%,#070708 100%)}
 .hx__luz{position:absolute;inset:0;z-index:-1;pointer-events:none;
   background:radial-gradient(40% 35% at 78% 8%,rgba(255,255,255,.07),transparent 70%),radial-gradient(rgba(255,255,255,.05) 1px,transparent 1.2px) 0 0/22px 22px;
   -webkit-mask-image:linear-gradient(180deg,#000 30%,transparent 95%);mask-image:linear-gradient(180deg,#000 30%,transparent 95%)}
 .hx__wrap{position:relative;z-index:2;max-width:1180px;margin:0 auto;padding:0 var(--pad)}
-.hx__cmd{display:flex;align-items:center;gap:9px;margin:0 0 22px;min-height:20px;font:500 12.5px/1 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.02em;color:#8d8d95}
+.hx__cmd{display:flex;align-items:center;gap:9px;margin:0 0 14px;min-height:20px;font:500 12.5px/1 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.02em;color:#8d8d95}
 .hx__pr{color:#6c6c74}.hx__dol{color:#e9e9ec}.hx__typ{color:#d6d6da}
 .hx__car{display:inline-block;width:7px;height:14px;margin-left:-5px;background:#e9e9ec;animation:hxPisca 1s steps(1) infinite}
 @keyframes hxPisca{50%{opacity:0}}
@@ -348,7 +349,7 @@ html body .hero.hx{position:relative;height:auto;min-height:0;display:block;over
 .hx__ok b{width:6px;height:6px;border-radius:50%;background:#7ee2a8;box-shadow:0 0 0 0 rgba(126,226,168,.6);animation:hxPulse 2s ease-out infinite}
 @keyframes hxPulse{to{box-shadow:0 0 0 7px rgba(126,226,168,0)}}
 .hx.cmd-ok .hx__ok{opacity:1;transform:none}.hx.cmd-ok .hx__car{display:none}
-html body .hero.hx h1.hx__h{margin:0;font:600 clamp(2.4rem,5.2vw,4.4rem)/1.04 "Inter","Helvetica Neue",Arial,sans-serif!important;letter-spacing:-.045em!important;color:#f5f5f6!important;text-transform:none!important;text-shadow:none!important;transform:none!important;-webkit-text-stroke:0!important}
+html body .hero.hx h1.hx__h{margin:0;font:200 clamp(2.6rem,5.6vw,4.8rem)/1.06 "Inter Branco","Inter","Helvetica Neue",Arial,sans-serif!important;letter-spacing:-.035em!important;color:#f5f5f6!important;text-transform:none!important;text-shadow:none!important;transform:none!important;-webkit-text-stroke:0!important}
 .hx__h>span{display:block;min-height:1.04em}
 .hx__l2{color:#b9b9bf}
 .hx__h .c{display:inline-block;white-space:pre}
@@ -467,7 +468,7 @@ html[data-theme=light] .top__cta a{color:#3a3a40}html[data-theme=light] .top__ct
   .hx__app{left:4%;top:4%}
 }
 @media (max-width:560px){
-  html body .hero.hx{padding-top:104px}
+  html body .hero.hx{padding-top:88px}
   .hx__cmd{font-size:11px}.hx__ok{display:none}
   .hx__acts{gap:18px}
 }
@@ -489,6 +490,26 @@ html body .px__passos b{font:200 clamp(21px,1.9vw,26px)/1.2 "Geist","Inter","Hel
 html body .px__passos span{margin-top:8px;font:200 clamp(15px,1.15vw,16.5px)/1.6 "Geist","Inter","Helvetica Neue",Arial,sans-serif;letter-spacing:.005em;color:#b2b2b9}
 html body .px__passos i{padding-top:7px}
 html[data-theme=light] body .px__passos b{color:#0d0d0f}html[data-theme=light] body .px__passos span{color:#4b4b52}
+</style>
+<style id="lg-css">
+/* degradê do painel 3D para o preto + faixa de ferramentas */
+html body .hero.hx::after{content:"";position:absolute;left:0;right:0;bottom:0;height:clamp(240px,40vh,420px);z-index:3;pointer-events:none;
+  background:linear-gradient(180deg,rgba(8,8,9,0) 0%,rgba(8,8,9,.25) 25%,rgba(8,8,9,.6) 50%,rgba(8,8,9,.88) 75%,#080809 100%)}
+html body .lg{display:block;position:relative;isolation:isolate;padding:clamp(48px,8vh,88px) var(--pad) clamp(72px,12vh,128px);background:linear-gradient(180deg,#080809 0%,#060607 100%);text-align:center}
+.lg__h{margin:0 auto;max-width:40em;font:500 clamp(17px,1.5vw,21px)/1.45 "Inter","Helvetica Neue",Arial,sans-serif;letter-spacing:-.012em;color:#f2f2f3}
+.lg__h>.lg__sub{display:block;color:#8e8e96;font-weight:400}
+.lg__grid{list-style:none;margin:clamp(44px,7vh,72px) auto 0;padding:0;max-width:1000px;display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(28px,4vw,56px) 24px;align-items:center}
+.lg__it{display:inline-flex;align-items:center;justify-content:center;gap:10px;color:#e9e9ec;opacity:.82;font:600 clamp(17px,1.55vw,21px)/1 "Inter","Helvetica Neue",Arial,sans-serif;letter-spacing:-.02em;
+  transition:opacity .35s ease,transform .35s cubic-bezier(.2,.8,.2,1),filter .35s ease}
+.lg__it svg{width:clamp(22px,1.9vw,26px);height:clamp(22px,1.9vw,26px);fill:currentColor;flex:none}
+.lg__it--cf svg{width:clamp(30px,2.6vw,36px);height:clamp(30px,2.6vw,36px)}
+.lg__it:hover{opacity:1;transform:translateY(-2px);filter:drop-shadow(0 0 14px rgba(255,255,255,.25))}
+.lg-rv{opacity:0;transform:translateY(14px);filter:blur(6px);transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1),filter .9s ease;transition-delay:var(--d,0s)}
+.lg.on .lg-rv{opacity:1;transform:none;filter:none}.lg.on .lg__it.lg-rv{opacity:.82}.lg.on .lg__it.lg-rv:hover{opacity:1;transform:translateY(-2px)}
+@media (max-width:700px){.lg__grid{grid-template-columns:repeat(2,1fr);gap:40px 16px}}
+html[data-theme=light] body .hero.hx::after{background:linear-gradient(180deg,rgba(244,244,245,0),rgba(244,244,245,.6) 45%,rgba(244,244,245,.94) 80%,#f4f4f5)}
+html[data-theme=light] body .lg{background:#f4f4f5}html[data-theme=light] .lg__h{color:#0d0d0f}html[data-theme=light] .lg__h>.lg__sub{color:#62626a}html[data-theme=light] .lg__it{color:#0d0d0f}
+@media (prefers-reduced-motion:reduce){.lg-rv{transition:none!important;opacity:1!important;transform:none!important;filter:none!important}}
 </style>
 </head>
 <body>
@@ -584,6 +605,16 @@ html[data-theme=light] body .px__passos b{color:#0d0d0f}html[data-theme=light] b
         </section>
       </div>
     </div>
+  </section>
+
+  <section class="lg" id="ferramentas" aria-labelledby="lg-title">
+    <h2 id="lg-title" class="lg__h lg-rv">Feito com as melhores ferramentas do mercado.<span class="lg__sub">Do código à hospedagem, inteligência artificial e pagamentos.</span></h2>
+    <ul class="lg__grid" aria-label="Ferramentas e plataformas">
+      <li class="lg__it lg-rv lg__it--cf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.5088 16.8447c.1475-.5068.0908-.9707-.1553-1.3154-.2246-.3164-.6045-.499-1.0615-.5205l-8.6592-.1123a.1559.1559 0 0 1-.1333-.0713c-.0283-.042-.0351-.0986-.021-.1553.0278-.084.1123-.1484.2036-.1562l8.7359-.1123c1.0351-.0489 2.1601-.8868 2.5537-1.9136l.499-1.3013c.0215-.0561.0293-.1128.0147-.168-.5625-2.5463-2.835-4.4453-5.5499-4.4453-2.5039 0-4.6284 1.6177-5.3876 3.8614-.4927-.3658-1.1187-.5625-1.794-.499-1.2026.119-2.1665 1.083-2.2861 2.2856-.0283.31-.0069.6128.0635.894C1.5683 13.171 0 14.7754 0 16.752c0 .1748.0142.3515.0352.5273.0141.083.0844.1475.1689.1475h15.9814c.0909 0 .1758-.0645.2032-.1553l.12-.4268zm2.7568-5.5634c-.0771 0-.1611 0-.2383.0112-.0566 0-.1054.0415-.127.0976l-.3378 1.1744c-.1475.5068-.0918.9707.1543 1.3164.2256.3164.6055.498 1.0625.5195l1.8437.1133c.0557 0 .1055.0263.1329.0703.0283.043.0351.1074.0214.1562-.0283.084-.1132.1485-.204.1553l-1.921.1123c-1.041.0488-2.1582.8867-2.5527 1.914l-.1406.3585c-.0283.0713.0215.1416.0986.1416h6.5977c.0771 0 .1474-.0489.169-.126.1122-.4082.1757-.837.1757-1.2803 0-2.6025-2.125-4.727-4.7344-4.727"/></svg><span>Cloudflare</span></li>
+      <li class="lg__it lg-rv"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg><span>GitHub</span></li>
+      <li class="lg__it lg-rv"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z"/></svg><span>OpenAI</span></li>
+      <li class="lg__it lg-rv"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.59 3.475a5.1 5.1 0 00-3.05-3.05c-1.31-.42-2.5-.42-4.92-.42H8.36c-2.4 0-3.61 0-4.9.4a5.1 5.1 0 00-3.05 3.06C0 4.765 0 5.965 0 8.365v7.27c0 2.41 0 3.6.4 4.9a5.1 5.1 0 003.05 3.05c1.3.41 2.5.41 4.9.41h7.28c2.41 0 3.61 0 4.9-.4a5.1 5.1 0 003.06-3.06c.41-1.3.41-2.5.41-4.9v-7.25c0-2.41 0-3.61-.41-4.91zm-6.17 4.63l-.93.93a.5.5 0 01-.67.01 5 5 0 00-3.22-1.18c-.97 0-1.94.32-1.94 1.21 0 .9 1.04 1.2 2.24 1.65 2.1.7 3.84 1.58 3.84 3.64 0 2.24-1.74 3.78-4.58 3.95l-.26 1.2a.49.49 0 01-.48.39H9.63l-.09-.01a.5.5 0 01-.38-.59l.28-1.27a6.54 6.54 0 01-2.88-1.57v-.01a.48.48 0 010-.68l1-.97a.49.49 0 01.67 0c.91.86 2.13 1.34 3.39 1.32 1.3 0 2.17-.55 2.17-1.42 0-.87-.88-1.1-2.54-1.72-1.76-.63-3.43-1.52-3.43-3.6 0-2.42 2.01-3.6 4.39-3.71l.25-1.23a.48.48 0 01.48-.38h1.78l.1.01c.26.06.43.31.37.57l-.27 1.37c.9.3 1.75.77 2.48 1.39l.02.02c.19.2.19.5 0 .68z"/></svg><span>Cash App</span></li>
+    </ul>
   </section>
 
   <section class="nl" id="newsletter" aria-labelledby="nl-title">
@@ -2739,6 +2770,12 @@ html[data-theme=light] .tb--e .tb__vidro{background:linear-gradient(150deg,rgba(
     window.open('https://wa.me/5541998999574?text='+encodeURIComponent(msg),'_blank','noopener');
     nota.className='nl__nota ok'; nota.textContent='Quase lá! Confirme sua inscrição na conversa do WhatsApp que abrimos.'; f.reset();
   });
+})();
+</script>
+<script id="lg-js">
+(function(){var sc=document.getElementById('ferramentas'); if(!sc) return;
+  [].forEach.call(sc.querySelectorAll('.lg-rv'),function(el,i){el.style.setProperty('--d',(i?.15+i*.1:0).toFixed(2)+'s')});
+  if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){sc.classList.add('on');io.disconnect();}},{threshold:.25});io.observe(sc);} else sc.classList.add('on');
 })();
 </script>
 </body></html>
