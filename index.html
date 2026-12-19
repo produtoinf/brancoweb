@@ -435,7 +435,7 @@ html body .hero.bn h1.bn__h{margin:0;font:200 clamp(2.1rem,4.6vw,3.9rem)/1.12 "G
 .bn__div.bn-rv{transform:scaleY(0);opacity:1}
 .bn.on .bn-rv{opacity:1;transform:none}.bn.on .bn__ln.bn-rv>span{transform:none}
 /* newsletter */
-html body .ln.nl{display:block;position:relative;isolation:isolate;padding:clamp(56px,9vh,96px) var(--pad) clamp(72px,10vh,110px);background:linear-gradient(180deg,#050506 0%,#050506 62%,var(--bg) 100%)}
+html body .nl{display:block;position:relative;isolation:isolate;padding:clamp(56px,9vh,96px) var(--pad) clamp(72px,10vh,110px);background:linear-gradient(180deg,#050506 0%,#050506 62%,var(--bg) 100%)}
 .nl__grid{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(36px,6vw,96px);align-items:start}
 .nl__lab{display:block;margin:0 0 18px;font:500 11.5px/1.2 "Inter","Helvetica Neue",Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#8b8b92}
 .nl__h{margin:0;font:200 clamp(1.9rem,3.4vw,2.9rem)/1.18 "Geist","Inter","Helvetica Neue",Arial,sans-serif;letter-spacing:-.02em;color:#f4f4f5}
@@ -460,7 +460,7 @@ html body .ln.nl{display:block;position:relative;isolation:isolate;padding:clamp
 @media (max-width:860px){.nl__grid{grid-template-columns:1fr}}
 @media (max-width:560px){.bn__card{--c:22px;min-height:0;padding:64px 22px 56px}.nl__linha{flex-direction:column}.nl__campo{flex:none;width:100%}.nl__btn{justify-content:center}.bn__h br{display:none}}
 /* tema claro */
-html[data-theme=light] body .hero.bn{background:#f4f4f5}html[data-theme=light] body .ln.nl{background:linear-gradient(180deg,#f4f4f5 62%,var(--bg))}
+html[data-theme=light] body .hero.bn{background:#f4f4f5}html[data-theme=light] body .nl{background:linear-gradient(180deg,#f4f4f5 62%,var(--bg))}
 html[data-theme=light] .hero.bn::before,html[data-theme=light] .nl::before{background-image:radial-gradient(rgba(0,0,0,.09) 1px,transparent 1.2px)}
 html[data-theme=light] .bn__card{background:linear-gradient(180deg,rgba(0,0,0,.22),rgba(0,0,0,.08) 40%,rgba(0,0,0,.14))}
 html[data-theme=light] .bn__card::before{background:radial-gradient(80% 70% at 50% -10%,#ffffff,#f1f1f3 60%,#ebebee)}
@@ -473,6 +473,13 @@ html[data-theme=light] .bn__sub{color:#55555c}html[data-theme=light] .bn__div{ba
 html[data-theme=light] .bn__btn,html[data-theme=light] .nl__btn{background:#0d0d0f;color:#fff;box-shadow:0 10px 30px -12px rgba(0,0,0,.4)}
 html[data-theme=light] .nl__campo{background:#fff;color:#0d0d0f;border-color:rgba(0,0,0,.14)}
 @media (prefers-reduced-motion:reduce){.bn__card,.bn-rv,.bn__ln.bn-rv>span,.nl-rv{transition:none!important;opacity:1!important;transform:none!important}.bn__luz{opacity:1!important;animation:none!important}.bn__miolo,.bn__raios{animation:none}}
+</style>
+<style id="px-geist">
+/* passos da Prospecção na Geist ExtraLight, como a capa */
+html body .px__passos b{font:200 clamp(21px,1.9vw,26px)/1.2 "Geist","Inter","Helvetica Neue",Arial,sans-serif;letter-spacing:-.02em;color:#f4f4f5}
+html body .px__passos span{margin-top:8px;font:200 clamp(15px,1.15vw,16.5px)/1.6 "Geist","Inter","Helvetica Neue",Arial,sans-serif;letter-spacing:.005em;color:#b2b2b9}
+html body .px__passos i{padding-top:7px}
+html[data-theme=light] body .px__passos b{color:#0d0d0f}html[data-theme=light] body .px__passos span{color:#4b4b52}
 </style>
 </head>
 <body>
@@ -526,7 +533,7 @@ html[data-theme=light] .nl__campo{background:#fff;color:#0d0d0f;border-color:rgb
     </div>
   </section>
 
-  <section class="ln nl" id="newsletter" aria-labelledby="nl-title">
+  <section class="nl" id="newsletter" aria-labelledby="nl-title">
     <div class="nl__grid">
       <div class="nl__esq">
         <p class="nl__lab nl-rv">Inscreva-se na nossa newsletter</p>
@@ -1993,10 +2000,10 @@ html[data-theme=light] .tbl .p{stroke:#111;filter:none}html[data-theme=light] .t
   function topo(el){var r=el.getBoundingClientRect(),m=main.getBoundingClientRect();return {t:r.top-m.top,b:r.bottom-m.top};}
   function monta(){
     var W=main.clientWidth, cx=W/2, g=W<700?6:Math.max(22,Math.min(48,W*.025)), R=W<700?10:22;
-    var ln=main.querySelector('.ln'), y0=ln?topo(ln).b-2:topo(secs[0]).t;
+    var ln=document.getElementById('bn-card')||main.querySelector('.ln'), y0=ln?topo(ln).b-1:topo(secs[0]).t;
     var H=Math.max(main.scrollHeight, topo(secs[secs.length-1]).b);
     svg.setAttribute('height',H); svg.setAttribute('viewBox','0 0 '+W+' '+H);
-    var d='M'+cx+' '+y0, pts=[];
+    var d='M'+cx+' '+y0, pts=[[cx,y0+1]];
     secs.forEach(function(s,i){
       var p=topo(s), x=i%2?W-g:g, dir=x<cx?-1:1, yT=p.t+28, yB=p.b-28;
       if(yB-yT<80) return;
