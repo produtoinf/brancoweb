@@ -2778,4 +2778,16 @@ html[data-theme=light] .tb--e .tb__vidro{background:linear-gradient(150deg,rgba(
   if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){sc.classList.add('on');io.disconnect();}},{threshold:.25});io.observe(sc);} else sc.classList.add('on');
 })();
 </script>
+<style id="inter-css">
+/* ===== Inter no site todo: Inter ExtraLight nos títulos, Inter normal nos textos; mono só em rótulos e código ===== */
+:root{--display:"Inter","Helvetica Neue",Arial,sans-serif}
+html body{font-family:"Inter","Helvetica Neue",Arial,sans-serif}
+html body :is(main h1,main h2:not(.lg__h),.menu__link,.sv__list button,.mq__row,.nm__n,.cp__n,.pf__info-nome,.pf__cta b,.card--cta h3,.px__passos b,.cta h2,.st h2){
+  font-family:"Inter Branco","Inter","Helvetica Neue",Arial,sans-serif!important;font-weight:200!important;letter-spacing:-.035em!important}
+html body :is(main h2:not(.lg__h),.cta h2,.st h2)>span{font-weight:200!important}
+html body .px__passos span{font-family:"Inter","Helvetica Neue",Arial,sans-serif;font-weight:400;letter-spacing:-.005em}
+html body :is(.cx__bar,.cx__tabs button,.cx__ed,.cx__sym){font-family:var(--mono)}
+html body :is(.pf__sub,.pf__info-desc){font-family:"Inter","Helvetica Neue",Arial,sans-serif;letter-spacing:-.005em}
+p,li{letter-spacing:-.006em}
+</style>
 </body></html>
