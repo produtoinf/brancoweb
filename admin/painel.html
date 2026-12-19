@@ -2,7 +2,7 @@
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex"><title>Branco — Painel</title>
 <script>try{if(localStorage.getItem('brancoTema')==='claro')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Inter:wght@200;400;500&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js" integrity="sha384-bs/nf9FbdNouRbMiFcrcZfLXYPKiPaGVGplVbv7dLGECccEXDW+S3zjqSKR5ZEaD" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <style>
 :root{--bg:#0a0a0b;--fg:#ececee;--mute:#8e8e96;--line:#242427;--card:#111113;--soft:#18181b;--ok:#5fd38d;--err:#e5484d;--warn:#e5b84e;--mono:"JetBrains Mono",monospace;
@@ -106,28 +106,83 @@ tbody tr:hover td{background:color-mix(in srgb,var(--soft) 60%,transparent)}
 .busca{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .busca input{width:220px}
 
-/* login: grade de dados */
-#login{position:relative;z-index:1;max-width:400px;margin:16vh auto 6vh;display:grid;gap:12px;padding:30px 28px 22px;border-radius:6px;
-  background:color-mix(in srgb,var(--card) 88%,transparent);border:1px solid var(--line);
-  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 40px 90px -30px rgba(0,0,0,.6)}
-#login::before{content:"";position:absolute;left:-1px;right:-1px;top:-1px;height:2px;background:linear-gradient(90deg,var(--fg),transparent 70%)}
+/* login: entrada no estilo do início do site (terminal, título que decodifica, painel 3D) */
+#login{position:relative;z-index:1;min-height:100vh;max-width:1200px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,390px);align-items:center;
+  gap:clamp(28px,5vw,88px);padding:clamp(70px,10vh,110px) clamp(20px,4vw,56px) clamp(40px,8vh,90px);isolation:isolate}
+.en__txt{position:relative;z-index:2;align-self:start;padding-top:clamp(10px,6vh,70px)}
+.en__cmd{display:flex;align-items:center;gap:9px;margin:0 0 16px;min-height:20px;font:500 12.5px/1 var(--mono);letter-spacing:.02em;color:var(--mute)}
+.en__pr{opacity:.75}.en__dol{color:var(--fg)}#enCmd{color:var(--fg)}
+.en__car{display:inline-block;width:7px;height:14px;margin-left:-5px;background:var(--fg);animation:enPisca 1s steps(1) infinite}
+@keyframes enPisca{50%{opacity:0}}
+.en__ok{display:inline-flex;align-items:center;gap:6px;margin-left:6px;padding:4px 9px;border:1px solid var(--line);border-radius:999px;font-size:11px;color:var(--mute);opacity:0;transform:translateY(4px);transition:opacity .5s ease,transform .5s ease}
+.en__ok b{width:6px;height:6px;border-radius:50%;background:var(--ok);box-shadow:0 0 8px var(--ok);animation:pisca 2s infinite}
+#login.cmd-ok .en__ok{opacity:1;transform:none}#login.cmd-ok .en__car{display:none}
+#login h1.en__h{margin:0;font:200 clamp(2.4rem,5.2vw,4.4rem)/1.06 Inter,"Helvetica Neue",Arial,sans-serif;letter-spacing:-.035em;text-transform:none;color:var(--fg)}
+.en__h>span{display:block;min-height:1.06em}#login .en__h span{color:inherit}#login .en__h .en__l1{color:var(--fg)}#login .en__h .en__l2{color:var(--mute)}
+.en__h .wd{display:inline-block;white-space:nowrap}
+.en__h .c{display:inline-block;white-space:pre}.en__h .c.w{visibility:hidden}
+.en__h .c.g{font-family:var(--mono);font-weight:500;font-size:.62em;color:var(--ok);vertical-align:.18em}
+.en__h .cur{display:inline-block;width:.06em;height:.9em;margin-left:.04em;vertical-align:-.08em;background:var(--fg);animation:enPisca .9s steps(1) infinite}
+.en__sub{margin:22px 0 0;max-width:34em;font:400 clamp(15px,1.25vw,17.5px)/1.6 Inter,"Helvetica Neue",Arial,sans-serif;color:var(--mute);opacity:0;transform:translateY(10px);filter:blur(6px);transition:opacity .9s ease,transform .9s ease,filter .9s ease}
+#login.sub-ok .en__sub{opacity:1;transform:none;filter:none}
+.en__card{position:relative;z-index:3;display:grid;gap:12px;padding:30px 28px 22px;border-radius:8px;
+  background:color-mix(in srgb,var(--card) 82%,transparent);border:1px solid var(--line);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  box-shadow:0 40px 90px -30px rgba(0,0,0,.7);opacity:0;transform:translateY(16px) scale(.985);transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1)}
+#login.card-ok .en__card{opacity:1;transform:none}
+.en__card::before{content:"";position:absolute;left:-1px;right:-1px;top:-1px;height:2px;border-radius:8px 8px 0 0;background:linear-gradient(90deg,var(--fg),transparent 70%)}
+.en__card h2{font:500 1.35rem/1.2 Inter,"Helvetica Neue",Arial,sans-serif;letter-spacing:-.02em;margin:2px 0 0}
 #login .cnt{position:absolute;width:10px;height:10px;border:solid var(--mute);opacity:.7}
 #login .cnt.a{left:-6px;bottom:-6px;border-width:0 0 1px 1px}#login .cnt.b{right:-6px;bottom:-6px;border-width:0 1px 1px 0}
 #login .rod{display:flex;justify-content:space-between;gap:8px;margin-top:6px;padding-top:14px;border-top:1px solid var(--line);font:500 .68rem var(--mono);color:var(--mute)}
 #login .rod i{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--ok);margin-right:6px;box-shadow:0 0 8px var(--ok);animation:pisca 2s infinite}
 @keyframes pisca{50%{opacity:.35}}
-@media(max-width:480px){#login{margin:10vh 16px;padding:24px 18px 18px}}
-#login form{display:grid;gap:10px;margin-top:8px}#login form input,#login form button{width:100%;padding:13px 16px;border-radius:4px}
+#login form{display:grid;gap:10px;margin-top:8px}#login form input,#login form button{width:100%;padding:13px 16px;border-radius:6px}
 #login .rodl{display:flex;justify-content:space-between;margin:2px 0 0;font:500 .72rem var(--mono)}#login .rodl a{color:var(--mute)}#login .rodl a:hover{color:var(--fg)}#login .dica{margin:0}
+/* painel 3D ao fundo */
+.en__cena{--rx:40deg;--ry:0deg;--rz:-16deg;--k:1;position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden;perspective:2400px;perspective-origin:30% 0%;
+  -webkit-mask-image:linear-gradient(180deg,transparent 0,transparent 42%,#000 62%,#000 80%,transparent 100%),linear-gradient(90deg,transparent 0,#000 8%);-webkit-mask-composite:source-in;
+  mask-image:linear-gradient(180deg,transparent 0,transparent 42%,#000 62%,#000 80%,transparent 100%),linear-gradient(90deg,transparent 0,#000 8%);mask-composite:intersect}
+.en__app{position:absolute;left:7%;top:64%;width:1120px;height:680px;transform-origin:0 0;display:grid;grid-template-columns:200px 1fr;border-radius:14px;overflow:hidden;
+  background:linear-gradient(180deg,#111113,#0c0c0e);border:1px solid rgba(255,255,255,.09);box-shadow:0 60px 120px -30px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.06);
+  font:400 13px/1.35 Inter,"Helvetica Neue",Arial,sans-serif;color:#d4d4d8;opacity:0;
+  transform:translate3d(0,90px,0) scale(var(--k)) rotateX(calc(var(--rx) + 10deg)) rotateY(var(--ry)) rotateZ(var(--rz));transition:transform 1.8s cubic-bezier(.16,1,.3,1),opacity 1.2s ease}
+#login.app-ok .en__app{opacity:.92;transform:translate3d(0,0,0) scale(var(--k)) rotateX(var(--rx)) rotateY(var(--ry)) rotateZ(var(--rz))}
+#login.app-ok.vivo .en__app{transition:transform .25s linear,opacity 1.2s ease}
+.ea__side{padding:16px 12px;border-right:1px solid rgba(255,255,255,.06);background:#0e0e10;display:flex;flex-direction:column;gap:4px}
+.ea__dots{display:flex;gap:6px;margin:0 4px 14px}.ea__dots i{width:10px;height:10px;border-radius:50%;background:#2a2a2e}
+.ea__brand{display:flex;align-items:center;gap:8px;margin:0 6px 14px;font:700 13px/1 Archivo,Arial,sans-serif;letter-spacing:.06em;color:#f2f2f3}
+.ea__brand i{width:18px;height:20px;background:var(--logo) center/contain no-repeat}
+.ea__it{display:flex;align-items:center;gap:9px;padding:8px 10px;border-radius:7px;color:#a1a1a8;font-size:12.5px}
+.ea__it b{width:14px;height:14px;border:1.5px solid currentColor;border-radius:4px;opacity:.7}
+.ea__it.on{background:#1b1b1e;color:#f2f2f3}
+.ea__main{padding:20px 24px;display:grid;grid-template-rows:auto auto 1fr;gap:16px;min-width:0}
+.ea__hd{display:flex;justify-content:space-between;align-items:center}.ea__hd b{font:500 16px/1 Inter,sans-serif;color:#f2f2f3}.ea__hd span{font:500 11px var(--mono);color:#77777f}
+.ea__kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.ea__k{padding:14px 16px;border:1px solid rgba(255,255,255,.07);border-radius:10px;background:#111114}
+.ea__k small{display:block;font:500 10px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#77777f}
+.ea__k strong{display:block;margin-top:8px;font:200 30px/1 Inter,sans-serif;letter-spacing:-.03em;color:#f4f4f5}
+.ea__k em{font:500 10.5px var(--mono);font-style:normal;color:#5fd38d}
+.ea__grid{display:grid;grid-template-columns:1.3fr 1fr;gap:12px;min-height:0}
+.ea__box{border:1px solid rgba(255,255,255,.07);border-radius:10px;background:#111114;padding:14px 16px;min-height:0}
+.ea__box p{margin:0 0 10px;font:500 10px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#77777f}
+.ea__box svg{width:100%;height:150px;display:block}
+.ea__fu{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.ea__fu li{display:flex;justify-content:space-between;gap:10px;padding:8px 10px;border-radius:7px;background:#151518;font-size:12px}
+.ea__fu li span{color:#77777f;font:500 10.5px var(--mono)}
+.ea__fu li.ok span{color:#5fd38d}
+html[data-theme=light] .en__app{box-shadow:0 0 0 1px rgba(0,0,0,.08),0 30px 60px -30px rgba(0,0,0,.3)}
+html[data-theme=light] .en__card{box-shadow:0 30px 70px -30px rgba(0,0,0,.25)}
 #mar{position:fixed;inset:0;width:100%;height:100%;z-index:0;display:block;pointer-events:none}
 #mar[hidden]{display:none}
 #login{transition:transform .5s cubic-bezier(.7,0,.3,1),opacity .4s ease}
+@media(max-width:860px){#login{grid-template-columns:1fr;align-items:start;gap:26px;padding-top:76px}.en__txt{padding-top:0}.en__cena{opacity:.45}.en__app{left:4%;top:62%}}
+@media(max-width:480px){.en__card{padding:24px 18px 18px}.en__cmd{font-size:11px}.en__ok{display:none}}
 #login.afunda{transform:translateY(-24px);opacity:0}
-#login.erro{animation:treme .35s}
+#login.erro .en__card{animation:treme .35s}
 @keyframes treme{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
 .emergindo .app{animation:emerge .7s cubic-bezier(.2,.7,.2,1) both}
 @keyframes emerge{0%{opacity:0;transform:translateY(12px)}100%{opacity:1;transform:none}}
-@media(prefers-reduced-motion:reduce){#login{transition:none}#login.erro,.emergindo .app,#login .rod i{animation:none}}
+@media(prefers-reduced-motion:reduce){#login{transition:none}#login.erro .en__card,.emergindo .app,#login .rod i,.en__car,.en__h .cur,.en__ok b{animation:none}.en__sub,.en__card,.en__app,.en__ok{transition:none!important}}
 details summary{cursor:pointer;color:var(--mute);font:500 .78rem var(--mono);list-style:none;text-align:center}details summary::-webkit-details-marker{display:none}
 details form{display:grid;gap:10px;margin-top:12px}
 .msg-err{color:var(--err);font:500 .8rem/1.5 var(--mono);margin:0;min-height:1em}
@@ -197,7 +252,7 @@ tr.ign td{opacity:.45}
 .chk{display:flex;align-items:center;gap:8px;font:500 .78rem var(--mono);color:var(--mute)}.chk input{width:18px;height:18px;padding:0}
 .planos{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
 .plano{display:grid;gap:10px;align-content:start;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px}.plano.atual{border-color:var(--fg)}
-.plano b{font:800 1.2rem Archivo;letter-spacing:-.03em}.plano .preco{font:800 1.9rem Archivo;letter-spacing:-.04em}.plano .preco small{font:500 .72rem var(--mono);color:var(--mute);letter-spacing:0}
+.plano b{font:800 1.2rem Archivo;letter-spacing:-.03em}.plano .preco{font:800 1.9rem Archivo;letter-spacing:-.04em}.plano .preco small{font:500 .72rem var(--mono);color:var(--mute);letter-spacing:0}.plano .eq{display:block;font:500 .72rem/1.4 var(--mono);color:var(--ok);margin:-6px 0 12px}
 .plano ul{margin:0;padding-left:18px;color:var(--mute);font-size:.85rem;display:grid;gap:4px}
 .uso{margin:10px 0 0;font:500 .72rem var(--mono);color:var(--mute)}.uso b{color:var(--fg)}.uso i{display:inline-block;width:120px;height:4px;border-radius:2px;background:var(--soft);vertical-align:middle;margin:0 8px;overflow:hidden}.uso i::after{content:"";display:block;height:100%;width:var(--p,0%);background:var(--fg)}
 .aviso{margin:0 0 14px;padding:10px 14px;border:1px solid var(--warn);border-radius:10px;color:var(--warn);font:500 .8rem var(--mono);display:flex;gap:12px;align-items:center;justify-content:space-between}.aviso button{padding:6px 10px;font-size:.75rem}
@@ -335,8 +390,19 @@ tr.ign td{opacity:.45}
 <!-- LOGIN: grade de dados -->
 <canvas id="mar" aria-hidden="true" hidden></canvas>
 <section id="login" hidden>
-  <span class="cnt a"></span><span class="cnt b"></span>
-  <p class="label">( área restrita )</p><h1>Branco<br><span>Painel.</span></h1>
+  <div class="en__cena" id="enCena" aria-hidden="true"><div class="en__app" id="enApp">
+    <aside class="ea__side"><div class="ea__dots"><i></i><i></i><i></i></div><div class="ea__brand"><i></i>BRANCO</div>
+      <div class="ea__it on"><b></b>Visão geral</div><div class="ea__it"><b></b>Follow-up</div><div class="ea__it"><b></b>Prospecção</div><div class="ea__it"><b></b>Clientes</div><div class="ea__it"><b></b>Vendas</div><div class="ea__it"><b></b>Assinatura</div></aside>
+    <div class="ea__main"><div class="ea__hd"><b>Visão geral</b><span>últimos 30 dias</span></div>
+      <div class="ea__kpis"><div class="ea__k"><small>visitas no site</small><strong>2.418</strong><em>▲ 12%</em></div><div class="ea__k"><small>contatos</small><strong>186</strong><em>▲ 8%</em></div><div class="ea__k"><small>vendas</small><strong>R$ 12,4 mil</strong><em>▲ 21%</em></div></div>
+      <div class="ea__grid"><div class="ea__box"><p>visitas por dia</p><svg viewBox="0 0 300 120" preserveAspectRatio="none"><defs><linearGradient id="eaG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5fd38d" stop-opacity=".3"/><stop offset="1" stop-color="#5fd38d" stop-opacity="0"/></linearGradient></defs><path d="M0 95 L25 88 L50 92 L75 70 L100 76 L125 58 L150 64 L175 44 L200 52 L225 34 L250 40 L275 22 L300 26 L300 120 L0 120Z" fill="url(#eaG)"/><path d="M0 95 L25 88 L50 92 L75 70 L100 76 L125 58 L150 64 L175 44 L200 52 L225 34 L250 40 L275 22 L300 26" fill="none" stroke="#5fd38d" stroke-width="2"/></svg></div>
+        <div class="ea__box"><p>follow-up de hoje</p><ul class="ea__fu"><li><b>Barbearia Navalha</b><span>2º contato</span></li><li class="ok"><b>Clínica Bella</b><span>proposta ✓</span></li><li><b>Studio Fit</b><span>responder</span></li><li class="ok"><b>Doceria da Ana</b><span>site no ar</span></li></ul></div></div></div>
+  </div></div>
+  <div class="en__txt"><p class="en__cmd" aria-hidden="true"><span class="en__pr">~/branco</span><span class="en__dol">$</span><span id="enCmd"></span><i class="en__car"></i><span class="en__ok"><b></b>conexão segura</span></p>
+    <h1 class="en__h" id="enTitulo" aria-label="Bem-vindo de volta. Seu painel está pronto."><span class="en__l1" data-dec aria-hidden="true">Bem-vindo de volta.</span><span class="en__l2" data-dec aria-hidden="true">Seu painel está pronto.</span></h1>
+    <p class="en__sub">Follow-up, prospecção, clientes e vendas organizados num só lugar, com tudo acompanhado em tempo real.</p></div>
+  <div class="en__card"><span class="cnt a"></span><span class="cnt b"></span>
+  <p class="label">( área restrita )</p><h2>Entrar no painel</h2>
   <p class="msg-err" id="erroLogin"></p>
   <form id="fSenha"><input type="email" id="lemail" placeholder="E-mail" autocomplete="username" autofocus><input type="password" id="senha" placeholder="Senha" autocomplete="current-password"><button class="solid">Entrar →</button>
     <p class="rodl"><a href="#" id="lEsqueci">Esqueci a senha</a><a href="#" id="lCriar" hidden>Criar conta</a></p></form>
@@ -345,6 +411,7 @@ tr.ign td{opacity:.45}
   <form id="fEsqueci" hidden><p class="dica">Digite seu e-mail. Se ele tiver conta, mandamos um link para criar uma senha nova.</p><input type="email" name="email" placeholder="E-mail" required><button class="solid">Enviar link →</button><p class="rodl"><a href="#" id="lVoltar2">Voltar</a></p></form>
   <form id="fRedefinir" hidden><p class="dica">Crie sua senha nova.</p><input type="password" name="senha" placeholder="Senha nova (mínimo 8)" required minlength="8" autocomplete="new-password"><button class="solid">Salvar senha →</button></form>
   <div class="rod"><span><i></i>conexão segura</span><span>branco.admin</span></div>
+  </div>
 </section>
 
 <!-- PAINEL -->
@@ -527,7 +594,7 @@ tr.ign td{opacity:.45}
     <div id="tAssin" hidden>
       <section class="kpis" id="kAssin"></section>
       <p class="aviso" id="assinAviso" hidden></p>
-      <section class="box mt"><div class="hd"><div><h2>Planos</h2><p class="dica">pagamento mensal no cartão pelo Mercado Pago. Você pode trocar ou cancelar quando quiser.</p></div></div><div class="planos" id="planos"></div></section>
+      <section class="box mt"><div class="hd"><div><h2>Planos</h2><p class="dica">pagamento seguro pela Cakto, mensal ou anual. Você pode trocar ou cancelar quando quiser.</p></div><div class="seg" id="segPeriodo" hidden></div></div><div class="planos" id="planos"></div></section>
       <section class="box mt"><div class="hd"><h2>Cobranças</h2></div><div class="tbl"><table><thead><tr><th>Data</th><th>Valor</th><th>Situação</th></tr></thead><tbody id="cobrancas"></tbody></table></div></section>
     </div>
     <div id="tSaas" hidden>
@@ -572,7 +639,13 @@ const pct=(a,b)=>b?Math.round(a/b*1000)/10:0;
 const host=u=>{try{return new URL(u).hostname.replace('www.','')}catch(e){return u}};
 const ETAPAS=['Conversa','Conteúdo e direção','Criação e produção','Revisão','No ar'];
 const api=async(p,o={})=>{if(DEMO)return demoApi(p,o);const r=await fetch(p,{...o,headers:{'Content-Type':'application/json'},body:o.body?JSON.stringify(o.body):undefined});
-  const d=await r.json().catch(()=>({}));if(r.status===401&&p!=='/api/login'){location.reload();throw 0}if(!r.ok)throw d;return d};
+  const d=await r.json().catch(()=>({}));if(r.status===401&&p!=='/api/login'){semSessao();throw 0}if(!r.ok)throw d;return d};
+// sessão caiu (401): volta para o login aqui mesmo, sem recarregar — recarregar fazia a página entrar em loop
+let sessaoCaiu=false;
+function semSessao(){if(sessaoCaiu)return;sessaoCaiu=true;try{sessionStorage.removeItem('bm')}catch(x){}
+  if(!$('#login').hidden)return;
+  $('#admin').hidden=true;document.body.classList.remove('logado','assinante');
+  telaLogin({cadastro:window.SESSAO?.cadastro});$('#erroLogin').textContent='Sua sessão expirou. Entre de novo.'}
 const toast=t=>{const e=document.createElement('div');e.className='toast';e.textContent=t;document.body.appendChild(e);setTimeout(()=>e.remove(),2000)};
 const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
 
@@ -608,7 +681,7 @@ function kpi(o){return '<div class="kpi fade"><div class="top"><span class="labe
 
 /* ---------- LOGIN + fundo "grade de dados" ---------- */
 function telaLogin(s){
-  $('#login').hidden=false;mar();
+  $('#login').hidden=false;mar();entradaFx();
   const L=$('#login'),err=x=>{$('#erroLogin').textContent=x?.erro||'Não deu certo. Tente de novo.';L.classList.remove('erro');void L.offsetWidth;L.classList.add('erro')};
   const mostra=id=>{['fSenha','fCadastro','fEsqueci','fRedefinir'].forEach(f=>$('#'+f).hidden=f!==id);$('#erroLogin').textContent='';$('#'+id).querySelector('input')?.focus()};
   $('#lCriar').hidden=s?.cadastro===false;
@@ -626,6 +699,32 @@ function telaLogin(s){
     try{await api('/api/conta/redefinir',{method:'POST',body:{token:q.get('redefinir'),senha:ev.target.senha.value}});history.replaceState(null,'','/admin');mostra('fSenha');toast('Senha salva ✓ agora é só entrar')}catch(x){err(x)}}}
 }
 const PARADO=matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* entrada: terminal digitando, título decodificando como código, painel 3D que acompanha o mouse */
+function entradaFx(){
+  if(entradaFx.ok)return;entradaFx.ok=1;
+  const L=$('#login'),cena=$('#enCena'),GL='<>/{}[];=$#01_*+'.split('');
+  const esp=ms=>new Promise(r=>setTimeout(r,ms));
+  const escala=()=>{const w=cena.clientWidth;cena.style.setProperty('--k',Math.max(.5,Math.min(1,w/1250)).toFixed(3))};escala();addEventListener('resize',escala);
+  const linhas=[...L.querySelectorAll('[data-dec]')].map(el=>{const t=el.textContent;el.textContent='';const cs=[];
+    t.split(/( )/).forEach(p=>{if(!p)return;let alvo=el;if(p!==' '){alvo=document.createElement('span');alvo.className='wd';el.appendChild(alvo)}
+      p.split('').forEach(ch=>{const s=document.createElement('span');s.className='c w';s.textContent=ch;s.dataset.ch=ch;alvo.appendChild(s);cs.push(s)})});
+    return {el,cs}});
+  const pronto=()=>{linhas.forEach(l=>l.cs.forEach(s=>s.classList.remove('w','g')));$('#enCmd').textContent='branco login --painel';L.classList.add('cmd-ok','card-ok','app-ok','sub-ok','vivo')};
+  if(PARADO){pronto();return}
+  const decodifica=l=>new Promise(fim=>{const cur=document.createElement('span');cur.className='cur';l.el.appendChild(cur);let i=0;
+    (function prox(){if(i>=l.cs.length){setTimeout(()=>{cur.remove();fim()},220);return}
+      const s=l.cs[i++],ch=s.dataset.ch;s.parentNode.insertBefore(cur,s.nextSibling);s.classList.remove('w');
+      if(ch===' '){setTimeout(prox,16);return}
+      s.classList.add('g');let n=0;const iv=setInterval(()=>{s.textContent=GL[(Math.random()*GL.length)|0];if(++n>3){clearInterval(iv);s.textContent=ch;s.classList.remove('g')}},32);setTimeout(prox,28)})()});
+  const digita=(el,t,ms)=>new Promise(fim=>{let i=0;(function p(){el.textContent=t.slice(0,++i);if(i<t.length)setTimeout(p,ms+Math.random()*ms*.8);else fim()})()});
+  (async()=>{await esp(120);await digita($('#enCmd'),'branco login --painel',24);L.classList.add('cmd-ok');
+    setTimeout(()=>{L.classList.add('card-ok','app-ok');setTimeout(()=>L.classList.add('vivo'),1900)},120);
+    await decodifica(linhas[0]);await decodifica(linhas[1]);L.classList.add('sub-ok')})();
+  if(matchMedia('(hover:hover)').matches){let mx=0,my=0,pend=false;
+    L.addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;if(pend)return;pend=true;
+      requestAnimationFrame(()=>{pend=false;cena.style.setProperty('--rx',(40+my*-3).toFixed(2)+'deg');cena.style.setProperty('--rz',(-16+mx*2).toFixed(2)+'deg');cena.style.setProperty('--ry',(mx*3).toFixed(2)+'deg')})})}
+}
+
 const claroT=()=>document.documentElement.dataset.theme==='light';
 let mergulhar=null;
 // pontos em grade, luz que segue o mouse e pulsos de dados correndo pelas linhas
@@ -759,25 +858,36 @@ $('#fConfig').onsubmit=async e=>{e.preventDefault();const f=e.target;try{await a
 
 /* ---------- ASSINATURA (assinante) ---------- */
 const ST_ASSIN={ativa:['ativa','ok'],pendente:['aguardando pagamento',''],pausada:['pagamento recusado','hot'],cancelada:['cancelada','']};
-const ST_COB={approved:['pago','ok'],rejected:['recusado','hot'],pending:['pendente',''],in_process:['processando',''],cancelled:['cancelado',''],scheduled:['agendado','']};
+const ST_COB={refunded:['reembolsado',''],chargedback:['contestado','hot'],approved:['pago','ok'],rejected:['recusado','hot'],pending:['pendente',''],in_process:['processando',''],cancelled:['cancelado',''],scheduled:['agendado','']};
+let periodoAssin=null,pollAssin=null;
+function esperaPagamento(idAntes){clearInterval(pollAssin);let n=0;pollAssin=setInterval(async()=>{if(++n>40)return clearInterval(pollAssin);try{await api('/api/assinatura/sincronizar',{method:'POST'}).catch(()=>{});const a=await api('/api/assinatura');
+  if(a.atual&&a.atual.status==='ativa'&&a.atual.id!==idAntes){clearInterval(pollAssin);toast('Pagamento confirmado! Seu plano está ativo.');carregaAssin()}}catch(e){}},5000)}
 async function carregaAssin(){
   const a=await api('/api/assinatura'),u=a.uso,at=a.atual,P=a.planos;
   const fim=u.testeAte?new Date(u.testeAte.replace(' ','T')+'Z'):null,dias=fim?Math.max(0,Math.ceil((fim-Date.now())/864e5)):null;
-  $('#kAssin').innerHTML=[{l:'seu plano',v:esc(u.planoNome),s:at&&at.status==='ativa'?'assinatura ativa':u.plano==='teste'?(u.testeAcabou?'teste encerrado':'teste grátis · '+(dias===0?'termina hoje':'faltam '+dias+' dias')):'—'},
+  $('#kAssin').innerHTML=[{l:'seu plano',v:esc(u.planoNome)+(at&&at.status==='ativa'&&at.periodo==='anual'?' · anual':''),s:at&&at.status==='ativa'?'assinatura ativa':u.plano==='teste'?(u.testeAcabou?'teste encerrado':'teste grátis · '+(dias===0?'termina hoje':'faltam '+dias+' dias')):'—'},
     {l:'empresas neste mês',v:u.usado+' / '+u.limite,s:'renova todo mês',meter:pct(u.usado,u.limite)},
-    {l:'próxima cobrança',v:at&&at.status==='ativa'&&at.proximo_pagamento?dataBR(at.proximo_pagamento):'—',s:at&&at.status==='ativa'?brl(at.valor)+' por mês':'sem assinatura'},
+    {l:'próxima cobrança',v:at&&at.status==='ativa'&&at.proximo_pagamento?dataBR(at.proximo_pagamento):'—',s:at&&at.status==='ativa'?brl(at.valor)+(at.periodo==='anual'?' por ano':' por mês'):'sem assinatura'},
     {l:'situação',v:at?ST_ASSIN[at.status]?.[0]||at.status:'sem plano',s:a.contaStatus==='inadimplente'?'regularize para continuar buscando':'tudo certo',cls:a.contaStatus==='inadimplente'?'':''}].map(kpi).join('');
   const av=$('#assinAviso');
   if(!a.configurado){av.hidden=false;av.textContent='O pagamento ainda não está configurado neste painel. Fale com o suporte.'}
-  else if(a.contaStatus==='inadimplente'){av.hidden=false;av.innerHTML='Seu último pagamento não foi aprovado. Assine de novo abaixo (ou atualize o cartão no Mercado Pago) para liberar as buscas.'}
-  else if(at&&at.status==='pendente'){av.hidden=false;av.innerHTML='Pagamento aguardando confirmação do Mercado Pago. <button type="button" class="ghost" id="reSinc">Conferir agora</button>';$('#reSinc').onclick=async()=>{await api('/api/assinatura/sincronizar',{method:'POST'}).catch(()=>{});carregaAssin()}}
+  else if(a.contaStatus==='inadimplente'){av.hidden=false;av.innerHTML='Seu último pagamento não foi aprovado. Assine de novo abaixo para liberar as buscas.'}
+  else if(at&&at.status==='pendente'){av.hidden=false;av.innerHTML='Pagamento aguardando confirmação da Cakto. <button type="button" class="ghost" id="reSinc">Conferir agora</button>';$('#reSinc').onclick=async()=>{await api('/api/assinatura/sincronizar',{method:'POST'}).catch(()=>{});carregaAssin()}}
   else av.hidden=true;
   const REC={start:['200 empresas/mês','Prospecção por nicho e cidade','CRM, funil e follow-up','Mensagens personalizadas','1 usuário'],pro:['1.500 empresas/mês','Tudo do Start','Filtros avançados','Relatórios de desempenho','Histórico de negociações','1 usuário'],agency:['4.000 empresas/mês','Tudo do Pro','Até 3 usuários','CRM compartilhado','Indicadores por usuário']};
-  $('#planos').innerHTML=Object.entries(P).map(([id,p])=>{const atual=at&&at.status==='ativa'&&at.plano===id;
-    return '<div class="plano'+(atual?' atual':'')+'"><b>'+esc(p.nome)+'</b><div class="preco">'+brl(p.preco)+'<small> /mês</small></div><ul>'+(REC[id]||[]).map(x=>'<li>'+x+'</li>').join('')+'</ul>'+
+  if(periodoAssin===null)periodoAssin=at&&at.status==='ativa'&&at.periodo==='anual'?'anual':'mensal';
+  const eco=Math.max(0,...Object.values(P).map(p=>p.precoAnual&&p.preco?Math.round((1-p.precoAnual/(p.preco*12))*100):0)),anual=periodoAssin==='anual',perAt=(at&&at.periodo)||'mensal';
+  $('#segPeriodo').hidden=!eco;
+  $('#segPeriodo').innerHTML=[['mensal','Mensal'],['anual','Anual'+(eco?' · até '+eco+'% off':'')]].map(x=>'<button type="button" data-per="'+x[0]+'" aria-pressed="'+(x[0]===periodoAssin)+'">'+x[1]+'</button>').join('');
+  $$('[data-per]').forEach(b=>b.onclick=()=>{periodoAssin=b.dataset.per;carregaAssin()});
+  $('#planos').innerHTML=Object.entries(P).map(([id,p])=>{const atual=at&&at.status==='ativa'&&at.plano===id&&perAt===periodoAssin,preco=anual?p.precoAnual:p.preco,
+      eq=anual?'<small class="eq">equivale a '+brl(Math.round(p.precoAnual/12))+'/mês'+(p.preco*12>p.precoAnual?' · economia de '+brl(p.preco*12-p.precoAnual)+' por ano':'')+'</small>':'';
+    return '<div class="plano'+(atual?' atual':'')+'"><b>'+esc(p.nome)+'</b><div class="preco">'+brl(preco)+'<small> /'+(anual?'ano':'mês')+'</small></div>'+eq+'<ul>'+(REC[id]||[]).map(x=>'<li>'+x+'</li>').join('')+'</ul>'+
       (atual?'<span class="pill on">seu plano atual</span><button class="ghost" data-cancelar>Cancelar assinatura</button>':'<button class="'+(at&&at.status==='ativa'?'ghost':'solid')+'" data-assinar="'+id+'"'+(!a.configurado?' disabled':'')+'>'+(at&&at.status==='ativa'?'Trocar para este':'Assinar')+'</button>')+'</div>'}).join('');
-  $$('[data-assinar]').forEach(b=>b.onclick=async()=>{b.disabled=true;b.textContent='Abrindo o Mercado Pago…';
-    try{const r=await api('/api/assinatura/criar',{method:'POST',body:{plano:b.dataset.assinar}});location.href=r.url}catch(x){toast(x.erro||'Erro');b.disabled=false;b.textContent='Assinar'}});
+  $$('[data-assinar]').forEach(b=>b.onclick=async()=>{const rot=b.textContent,w=window.open('','_blank');b.disabled=true;b.textContent='Abrindo a Cakto…';
+    try{const r=await api('/api/assinatura/criar',{method:'POST',body:{plano:b.dataset.assinar,periodo:periodoAssin}});
+      if(w){w.location.href=r.url;toast('Conclua o pagamento na aba da Cakto. Avisamos aqui quando confirmar.');esperaPagamento(at&&at.id);b.disabled=false;b.textContent=rot}else location.href=r.url}
+    catch(x){if(w)w.close();toast(x.erro||'Erro');b.disabled=false;b.textContent=rot}});
   const bc=$('[data-cancelar]');if(bc)bc.onclick=async()=>{if(!confirm('Cancelar a assinatura? Você continua usando até o fim do período já pago.'))return;try{await api('/api/assinatura/cancelar',{method:'POST'});toast('Assinatura cancelada');carregaAssin()}catch(x){toast(x.erro||'Erro')}};
   $('#cobrancas').innerHTML=a.cobrancas.length?a.cobrancas.map(c=>'<tr><td>'+dataBR(c.data)+'</td><td class="money">'+brl(c.valor)+'</td><td><span class="tag '+(ST_COB[c.status]?.[1]||'')+'">'+(ST_COB[c.status]?.[0]||c.status)+'</span></td></tr>').join(''):'<tr><td colspan="3" class="vazio">Nenhuma cobrança ainda.</td></tr>';
 }
@@ -885,7 +995,7 @@ function telaAdmin(){
   $('#recarregar').onclick=()=>tab(telaAtual);
   $('#fNovo').onsubmit=async e=>{e.preventDefault();$('#eNovo').textContent='';try{await api('/api/clientes',{method:'POST',body:Object.fromEntries(new FormData(e.target))});e.target.reset();toast('Cliente cadastrado ✓');carregaClientes()}catch(x){$('#eNovo').textContent=x.erro||'Erro'}};
   const qp=new URLSearchParams(location.search);
-  if(qp.get('pagamento')){history.replaceState(null,'','/admin');api('/api/assinatura/sincronizar',{method:'POST'}).catch(()=>{}).then(()=>{tab('assinatura');toast('Voltou do Mercado Pago. Conferindo o pagamento…')})}
+  if(qp.get('pagamento')){history.replaceState(null,'','/admin');api('/api/assinatura/sincronizar',{method:'POST'}).catch(()=>{}).then(()=>{tab('assinatura');toast('Voltou do pagamento. Conferindo…')})}
   else tab(S.site===false?'follow':'site');
   // número de quem chamar hoje no menu
   api('/api/followup').then(x=>{fu=x;badge()}).catch(()=>{});
@@ -1480,7 +1590,7 @@ function demoApi(p,o){
   const D=window._demo;
   if(p==='/api/sessao')return Promise.resolve({papel:'admin',conta:{id:1,nome:'Branco'},usuario:null,site:true,admin:true,cadastro:true,uso:{usado:0,limite:null}});
   if(p.startsWith('/api/conta'))return Promise.resolve({ok:true,conta:{id:1,nome:'Branco'},usuario:null,meuPapel:'dono',equipe:[]});
-  if(p.startsWith('/api/assinatura')){if(o.method)return Promise.resolve({ok:true,url:'#'});return Promise.resolve({configurado:true,contaStatus:'ativa',planos:{start:{nome:'Branco Start',empresas:200,preco:2990},pro:{nome:'Branco Pro',empresas:1500,preco:5990},agency:{nome:'Branco Agency',empresas:4000,preco:11990}},atual:{plano:'pro',status:'ativa',valor:5990,proximo_pagamento:dia(-18)+' 10:00:00'},cobrancas:[{status:'approved',valor:5990,data:dia(12)},{status:'approved',valor:5990,data:dia(42)},{status:'rejected',valor:5990,data:dia(43)}],uso:{usado:640,limite:1500,plano:'pro',planoNome:'Branco Pro',testeAte:null,testeAcabou:false}})}
+  if(p.startsWith('/api/assinatura')){if(o.method)return Promise.resolve({ok:true,url:'#'});return Promise.resolve({configurado:true,contaStatus:'ativa',planos:{start:{nome:'Branco Start',empresas:200,preco:2990,precoAnual:29900},pro:{nome:'Branco Pro',empresas:1500,preco:5990,precoAnual:59900},agency:{nome:'Branco Agency',empresas:4000,preco:11990,precoAnual:119900}},atual:{plano:'pro',status:'ativa',valor:5990,proximo_pagamento:dia(-18)+' 10:00:00'},cobrancas:[{status:'approved',valor:5990,data:dia(12)},{status:'approved',valor:5990,data:dia(42)},{status:'rejected',valor:5990,data:dia(43)}],uso:{usado:640,limite:1500,plano:'pro',planoNome:'Branco Pro',testeAte:null,testeAcabou:false}})}
   if(p.startsWith('/api/saas')){if(o.method)return Promise.resolve({ok:true});const P={teste:{nome:'Teste grátis',empresas:30,preco:0},start:{nome:'Branco Start',empresas:200,preco:2990},pro:{nome:'Branco Pro',empresas:1500,preco:5990},agency:{nome:'Branco Agency',empresas:4000,preco:11990}};
     const C=[['Agência Pixel','ana@pixel.com','pro','ativa',null,640,-20],['Studio Zeta','zeta@gmail.com','teste','ativa',4,12,-3],['Marcos Tráfego','marcos@mt.com','start','ativa',null,180,-40],['Loja da Bia','bia@loja.com','teste','ativa',-2,30,-10],['Web Fácil','web@facil.com','agency','bloqueada',null,0,-60]]
       .map((x,i)=>({id:i+2,nome:x[0],dono_email:x[1],dono_nome:x[0].split(' ')[0],plano:x[2],status:x[3],teste_ate:x[4]==null?null:dia(-x[4])+' 12:00:00',criado_em:dia(-x[6])+' 10:00:00',ultimo_login:dia(0)+' 09:00:00',usado:x[5],limite:P[x[2]].empresas,preco:P[x[2]].preco,contatos:x[5]*2,usuarios:x[2]==='agency'?3:1}));
@@ -1513,7 +1623,8 @@ function demoApi(p,o){
 if(DEMO){const b=document.createElement('div');b.className='demo';b.textContent='modo demonstração · dados de exemplo';document.body.appendChild(b)}
 
 /* início */
-api('/api/sessao').then(s=>{window.SESSAO=s;if(s.papel==='admin'){emergir();telaAdmin()}else{try{sessionStorage.removeItem('bm')}catch(x){}telaLogin(s)}});
+api('/api/sessao').then(s=>{window.SESSAO=s;if(s.papel==='admin'){emergir();telaAdmin()}else{try{sessionStorage.removeItem('bm')}catch(x){}telaLogin(s)}})
+  .catch(x=>{if(x===0)return;telaLogin({});$('#erroLogin').textContent='Não consegui falar com o servidor agora. Atualize a página em alguns segundos.'});
 // link de verificação de e-mail (funciona logado ou não)
 (()=>{const q=new URLSearchParams(location.search),t=q.get('verificar');if(!t)return;
   api('/api/conta/verificar',{method:'POST',body:{token:t}}).then(()=>toast('E-mail confirmado ✓')).catch(x=>toast(x.erro||'Link inválido')).finally(()=>history.replaceState(null,'','/admin'))})();
