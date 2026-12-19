@@ -344,6 +344,16 @@ html body .hero.hg .hg__sub{font-family:"Geist","Inter","Helvetica Neue",Arial,s
 html body .hero.hg .hg__marcas-t{font-family:"Geist","Inter","Helvetica Neue",Arial,sans-serif;font-weight:200;letter-spacing:.02em}
 html body .hero.hg .hg__marcas li{font-family:"Geist","Inter","Helvetica Neue",Arial,sans-serif;font-weight:200;letter-spacing:-.01em}
 </style>
+<style id="hero-centro">
+/* hero centralizado: frase no eixo do tubarão */
+html body .hero.hg .hl{grid-template-columns:1fr;justify-items:center;text-align:center}
+html body .hero.hg .hl__linha{display:block;position:relative;left:auto;top:auto;bottom:auto;margin:6px 0 0;height:clamp(36px,6vh,64px);justify-self:center;grid-column:1/-1}
+html body .hero.hg .hl__lado,html body .hero.hg .hl__lado--e,html body .hero.hg .hl__lado--d{text-align:center;padding-top:clamp(20px,3.5vh,36px);display:flex;flex-direction:column;align-items:center}
+html body .hero.hg .hl__lado--d{padding-top:clamp(28px,5vh,48px)}
+html body .hero.hg .hg__sub{margin:22px auto 0;max-width:34em}
+html body .hero.hg .hg__marcas{justify-content:center}
+html body .hero.hg .hg__marcas-t{text-align:left}
+</style>
 </head>
 <body>
 <div id="bi" aria-label="Introdução">
@@ -383,8 +393,6 @@ html body .hero.hg .hg__marcas li{font-family:"Geist","Inter","Helvetica Neue",A
   <div class="pin">
     <section class="hero hg" id="inicio" aria-labelledby="hero-title">
       <div class="hf" aria-hidden="true"><div class="hf__aco"></div><div class="hf__feixe"><i></i><b></b></div><div class="hf__lamp"></div><div class="hf__luz"></div><div class="hf__veu"></div></div>
-      <div class="tb tb--e" aria-hidden="true"><div class="tb__vidro"><div class="tb__top"><i></i><i></i><i></i><span>index.html</span></div><pre class="tb__code" data-tb="0"></pre><div class="tb__pe"><span class="tb__st">● ao vivo</span><span class="tb__bar"><b></b></span></div></div></div>
-      <div class="tb tb--d tb--globo" aria-hidden="true"><div class="tb__vidro tb__globo"><canvas id="gl-terra"></canvas></div></div>
       <div class="hl">
         <div class="hl__logo" id="hl-logo"><span class="hl__aura" aria-hidden="true"><i></i><i></i></span><span class="hl__cartao" id="hl-cartao"><img src="img/logo-3d.webp" alt="Logo da Branco: tubarão em 3D" width="609" height="720" decoding="async"><span class="hl__brilho" aria-hidden="true"></span><span class="hl__luztopo" aria-hidden="true"></span></span></div>
         <div class="hl__linha" aria-hidden="true"><i class="hl__fio"></i></div>
