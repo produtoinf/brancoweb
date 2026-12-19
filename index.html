@@ -335,6 +335,25 @@ document.addEventListener('DOMContentLoaded',function(){
 .gx__stage{isolation:isolate;contain:layout paint}               /* brilho da galáxia calculado só dentro dela */
 .dim-on .dz{will-change:transform,opacity}                         /* sem 'filter' (não há mais desfoque nas seções) */
 </style>
+<style id="hero-geist">
+/* hero: tipografia Geist ExtraLight, minimalista */
+@font-face{font-family:"Geist";src:url("fonts/Geist-ExtraLight.woff2") format("woff2");font-weight:200;font-style:normal;font-display:swap}
+html body .hero.hg h1.hg__h{font-family:"Geist","Inter","Helvetica Neue",Arial,sans-serif!important;font-weight:200!important;letter-spacing:-.035em!important;line-height:1.04!important}
+html body .hero.hg h1.hg__h span{color:var(--mute)!important}
+html body .hero.hg .hg__sub{font-family:"Geist","Inter","Helvetica Neue",Arial,sans-serif;font-weight:200;letter-spacing:.005em;line-height:1.6;color:#9a9aa2}
+html body .hero.hg .hg__marcas-t{font-family:"Geist","Inter","Helvetica Neue",Arial,sans-serif;font-weight:200;letter-spacing:.02em}
+html body .hero.hg .hg__marcas li{font-family:"Geist","Inter","Helvetica Neue",Arial,sans-serif;font-weight:200;letter-spacing:-.01em}
+</style>
+<style id="hero-centro">
+/* hero centralizado: frase no eixo do tubarão */
+html body .hero.hg .hl{grid-template-columns:1fr;justify-items:center;text-align:center}
+html body .hero.hg .hl__linha{display:block;position:relative;left:auto;top:auto;bottom:auto;margin:6px 0 0;height:clamp(36px,6vh,64px);justify-self:center;grid-column:1/-1}
+html body .hero.hg .hl__lado,html body .hero.hg .hl__lado--e,html body .hero.hg .hl__lado--d{text-align:center;padding-top:clamp(20px,3.5vh,36px);display:flex;flex-direction:column;align-items:center}
+html body .hero.hg .hl__lado--d{padding-top:clamp(28px,5vh,48px)}
+html body .hero.hg .hg__sub{margin:22px auto 0;max-width:34em}
+html body .hero.hg .hg__marcas{justify-content:center}
+html body .hero.hg .hg__marcas-t{text-align:left}
+</style>
 </head>
 <body>
 <div id="bi" aria-label="Introdução">
@@ -374,22 +393,6 @@ document.addEventListener('DOMContentLoaded',function(){
   <div class="pin">
     <section class="hero hg" id="inicio" aria-labelledby="hero-title">
       <div class="hf" aria-hidden="true"><div class="hf__aco"></div><div class="hf__feixe"><i></i><b></b></div><div class="hf__lamp"></div><div class="hf__luz"></div><div class="hf__veu"></div></div>
-      <div class="tb tb--e" aria-hidden="true"><div class="tb__vidro"><div class="tb__top"><i></i><i></i><i></i><span>index.html</span></div><pre class="tb__code" data-tb="0"></pre><div class="tb__pe"><span class="tb__st">● ao vivo</span><span class="tb__bar"><b></b></span></div></div></div>
-      <div class="tb tb--d tb--globo" aria-hidden="true"><div class="tb__vidro tb__globo"><canvas id="gl-terra"></canvas></div></div>
-      <div class="cel cel--img" aria-hidden="true"><div class="cel__in"><img src="img/mesa-celular.webp" alt="" width="948" height="345" decoding="async">
-        <svg class="cel__fx" viewBox="0 0 948 345" preserveAspectRatio="none">
-          <defs>
-            <clipPath id="celTela"><polygon points="316,105 620,0 948,0 948,345 455,345"/></clipPath>
-            <linearGradient id="celVarre" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".10"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
-            <filter id="celGlow"><feGaussianBlur stdDeviation="2.4"/></filter>
-          </defs>
-          <g clip-path="url(#celTela)"><rect class="cel__varre" x="-200" y="0" width="160" height="345" fill="url(#celVarre)" transform="skewX(-25)"/></g>
-          <path class="cel__linha cel__linha--g" d="M560 232 L568 226 L576 219 L584 214 L592 207 L604 205 L616 203 L624 193 L632 189 L640 179 L648 173 L664 169 L672 163 L680 150 L688 142 L696 137 L704 131" pathLength="100" filter="url(#celGlow)"/>
-          <path class="cel__linha" d="M560 232 L568 226 L576 219 L584 214 L592 207 L604 205 L616 203 L624 193 L632 189 L640 179 L648 173 L664 169 L672 163 L680 150 L688 142 L696 137 L704 131" pathLength="100"/>
-          <circle class="cel__bola" r="4"><animateMotion dur="3.6s" repeatCount="indefinite" keyPoints="0;1;1" keyTimes="0;.7;1" calcMode="linear" path="M560 232 L568 226 L576 219 L584 214 L592 207 L604 205 L616 203 L624 193 L632 189 L640 179 L648 173 L664 169 L672 163 L680 150 L688 142 L696 137 L704 131"/></circle>
-          <circle class="cel__ping" cx="598" cy="58" r="3.5"/>
-          <ellipse class="cel__novo" cx="812" cy="241" rx="30" ry="13" transform="rotate(-16 812 241)"/>
-        </svg><div class="cel__card" id="cel-card"><span class="cel__num2" id="cel-num">48</span></div></div></div>
       <div class="hl">
         <div class="hl__logo" id="hl-logo"><span class="hl__aura" aria-hidden="true"><i></i><i></i></span><span class="hl__cartao" id="hl-cartao"><img src="img/logo-3d.webp" alt="Logo da Branco: tubarão em 3D" width="609" height="720" decoding="async"><span class="hl__brilho" aria-hidden="true"></span><span class="hl__luztopo" aria-hidden="true"></span></span></div>
         <div class="hl__linha" aria-hidden="true"><i class="hl__fio"></i></div>
@@ -1748,7 +1751,7 @@ html[data-theme=light] .ln__linha i{background:linear-gradient(#111,#444 85%,tra
 /* ===== capa: fundo com grade em perspectiva + tablets de código nas laterais ===== */
 .hero.hg .hl{position:relative;z-index:2}
 html .hero.hg h1.hg__h{font-size:clamp(2.1rem,3.7vw,3.6rem)!important;line-height:1.06!important}
-html .hero.hg h1.hg__h span{color:var(--mute)!important}
+html body .hero.hg h1.hg__h span{color:var(--mute)!important}
 .hf{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
 .hf__luz{position:absolute;left:50%;top:-10%;width:90vw;height:80vh;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(255,255,255,.09),transparent 75%)}
 .hf__chao{position:absolute;left:-50%;right:-50%;bottom:-8%;height:62%;transform:perspective(520px) rotateX(64deg);transform-origin:50% 100%;
@@ -2447,69 +2450,4 @@ html[data-theme=light] .tb--e .tb__vidro{background:linear-gradient(150deg,rgba(
 </script>
 
 
-<style id="cel-img-css">
-/* quina: imagem da mesa com o celular (render enviado) */
-.cel.cel--img{position:absolute;right:0;bottom:0;width:min(760px,54vw);height:auto;perspective:none;z-index:3;pointer-events:none}
-.cel--img img{display:block;width:100%;height:auto;animation:celSobe 1.2s .3s cubic-bezier(.2,.8,.2,1) both}
-@keyframes celSobe{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
-@media (max-width:900px){.cel.cel--img{display:block;width:125vw;right:-18vw;bottom:0}.hero.hg{padding-bottom:50vw!important}}
-@media (prefers-reduced-motion:reduce){.cel--img img{animation:none}}
-</style>
-<style id="cel-fx-css">
-/* animações na tela do celular (sobre a imagem) */
-.cel__fx{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.cel__varre{animation:celVarre 5s 1.5s ease-in-out infinite}
-@keyframes celVarre{0%{transform:skewX(-25deg) translateX(0)}60%,100%{transform:skewX(-25deg) translateX(1200px)}}
-.cel__linha{fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:100;stroke-dashoffset:100;animation:celDesenha 3.6s ease-in-out infinite}
-.cel__linha--g{stroke-width:6;opacity:.7}
-@keyframes celDesenha{0%{stroke-dashoffset:100;opacity:1}65%{stroke-dashoffset:0;opacity:1}85%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
-.cel__bola{fill:#fff;filter:drop-shadow(0 0 6px #fff)}
-.cel__tampa{fill:#1c1d21}
-.cel__num{font:700 46px "Inter","Helvetica Neue",Arial,sans-serif;fill:#f4f4f6;letter-spacing:-1px}
-.cel__ping{fill:#fff;animation:celPing 1.8s ease-in-out infinite}
-@keyframes celPing{50%{opacity:.25}}
-.cel__novo{fill:none;stroke:#fff;stroke-width:1.5;opacity:0;animation:celNovo 2.6s ease-out infinite;transform-box:fill-box;transform-origin:center}
-@keyframes celNovo{0%{opacity:.8;transform:rotate(-16deg) scale(1)}100%{opacity:0;transform:rotate(-16deg) scale(1.6)}}
-@media (prefers-reduced-motion:reduce){.cel__fx *{animation:none!important}.cel__linha{stroke-dashoffset:0}.cel__bola{display:none}}
-</style>
-<script id="cel-fx-js">
-/* número do celular conta de 0 a 48 em loop, junto com o gráfico */
-(function(){ var t=document.getElementById('cel-num'); if(!t||matchMedia('(prefers-reduced-motion:reduce)').matches) return;
-  function roda(){ var v=0; (function sobe(){ v+=Math.max(1,(48-v)*.1); t.textContent=Math.min(48,Math.round(v)); if(v<48) setTimeout(sobe,45); })(); }
-  roda(); setInterval(roda,3600); })();
-</script>
-<style id="cel-scroll-css">
-/* celular reage à rolagem: sobe, gira e cresce um pouco */
-.cel.cel--img{transform:translate3d(0,var(--cy,0px),0) rotate(var(--cr,0deg)) scale(var(--cs,1));transform-origin:80% 100%;will-change:transform}
-.cel__fx .cel__linha{animation-duration:3.6s}
-.cel.rolando .cel__varre{animation-duration:1.6s}
-</style>
-<script id="cel-scroll-js">
-(function(){ var c=document.querySelector('.cel--img'), hero=document.getElementById('inicio'); if(!c||!hero||matchMedia('(prefers-reduced-motion:reduce)').matches) return;
-  var alvo=0, atual=0, rod=false, tm;
-  function calc(){ var r=hero.getBoundingClientRect(); alvo=Math.max(0,Math.min(1,-r.top/Math.max(1,r.height*.8))); if(!rod){rod=true;requestAnimationFrame(passo);} c.classList.add('rolando'); clearTimeout(tm); tm=setTimeout(function(){c.classList.remove('rolando')},400); }
-  function passo(){ atual+=(alvo-atual)*.1; c.style.setProperty('--cy',(-atual*140).toFixed(1)+'px'); c.style.setProperty('--cr',(-atual*4).toFixed(2)+'deg'); c.style.setProperty('--cs',(1+atual*.12).toFixed(3));
-    if(Math.abs(alvo-atual)>.001) requestAnimationFrame(passo); else rod=false; }
-  addEventListener('scroll',calc,{passive:true}); calc(); })();
-</script>
-<style id="cel-pro-css">
-/* celular: entrada única para imagem + animações; número em perspectiva real (matrix3d) */
-.cel--img img{animation:none!important}
-.cel__in{position:relative;animation:celSobe 1.2s .3s cubic-bezier(.2,.8,.2,1) both}
-.cel__card{position:absolute;left:0;top:0;width:0;height:0;transform-origin:0 0;pointer-events:none}
-.cel__num2{position:absolute;left:0;top:0;transform:translate(-50%,-50%);font:700 52px/1 "Inter","Helvetica Neue",Arial,sans-serif;letter-spacing:-1px;color:#f4f4f6;font-variant-numeric:tabular-nums}
-@media (prefers-reduced-motion:reduce){.cel__in{animation:none}}
-</style>
-<script id="cel-pro-js">
-(function(){
-  var card=document.getElementById('cel-card'), cel=document.querySelector('.cel--img'); if(!card||!cel) return;
-  var Q=[405,162,692,66,774,169,452,262], W=948;
-  function adj(m){return[m[4]*m[8]-m[5]*m[7],m[2]*m[7]-m[1]*m[8],m[1]*m[5]-m[2]*m[4],m[5]*m[6]-m[3]*m[8],m[0]*m[8]-m[2]*m[6],m[2]*m[3]-m[0]*m[5],m[3]*m[7]-m[4]*m[6],m[1]*m[6]-m[0]*m[7],m[0]*m[4]-m[1]*m[3]]}
-  function mul(a,b){var c=[];for(var i=0;i<3;i++)for(var j=0;j<3;j++){var t=0;for(var k=0;k<3;k++)t+=a[3*i+k]*b[3*k+j];c[3*i+j]=t}return c}
-  function mv(m,v){return[m[0]*v[0]+m[1]*v[1]+m[2]*v[2],m[3]*v[0]+m[4]*v[1]+m[5]*v[2],m[6]*v[0]+m[7]*v[1]+m[8]*v[2]]}
-  function base(p){var m=[p[0],p[2],p[4],p[1],p[3],p[5],1,1,1],v=mv(adj(m),[p[6],p[7],1]);return mul(m,[v[0],0,0,0,v[1],0,0,0,v[2]])}
-  function ajusta(){ var k=cel.getBoundingClientRect().width/W||1; card.style.transform='scale('+k+') translate(492px,194px) rotate(-13deg) skewX(-12deg) scaleY(.85)'; }
-  ajusta(); addEventListener('resize',ajusta); addEventListener('load',ajusta);
-})();
-</script>
 </body></html>
