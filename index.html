@@ -494,8 +494,8 @@ html[data-theme=light] body .px__passos b{color:#0d0d0f}html[data-theme=light] b
 <style id="lg-css">
 /* degradê do painel 3D para o preto + faixa de ferramentas */
 html body .hero.hx::after{content:"";position:absolute;left:0;right:0;bottom:0;height:clamp(240px,40vh,420px);z-index:3;pointer-events:none;
-  background:linear-gradient(180deg,rgba(8,8,9,0) 0%,rgba(8,8,9,.25) 25%,rgba(8,8,9,.6) 50%,rgba(8,8,9,.88) 75%,#080809 100%)}
-html body .lg{display:block;position:relative;isolation:isolate;padding:clamp(48px,8vh,88px) var(--pad) clamp(72px,12vh,128px);background:linear-gradient(180deg,#080809 0%,#060607 100%);text-align:center}
+  background:linear-gradient(180deg,rgba(10,10,11,0) 0%,rgba(10,10,11,.25) 25%,rgba(10,10,11,.6) 50%,rgba(10,10,11,.88) 75%,var(--bg) 100%)}
+html body .lg{display:block;position:relative;isolation:isolate;padding:clamp(48px,8vh,88px) var(--pad) clamp(72px,12vh,128px);background:linear-gradient(180deg,var(--bg) 0%,#080809 55%,#050506 100%);text-align:center}
 .lg__h{margin:0 auto;max-width:40em;font:500 clamp(17px,1.5vw,21px)/1.45 "Inter","Helvetica Neue",Arial,sans-serif;letter-spacing:-.012em;color:#f2f2f3}
 .lg__h>.lg__sub{display:block;color:#8e8e96;font-weight:400}
 .lg__grid{list-style:none;margin:clamp(48px,8vh,80px) auto 0;padding:0;max-width:760px;display:grid;grid-template-columns:repeat(2,1fr);row-gap:clamp(56px,10vh,104px);column-gap:24px;align-items:center;justify-items:center}
@@ -507,8 +507,8 @@ html body .lg{display:block;position:relative;isolation:isolate;padding:clamp(48
 .lg-rv{opacity:0;transform:translateY(14px);filter:blur(6px);transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1),filter .9s ease;transition-delay:var(--d,0s)}
 .lg.on .lg-rv{opacity:1;transform:none;filter:none}.lg.on .lg__it.lg-rv{opacity:.9}.lg.on .lg__it.lg-rv:hover{opacity:1;transform:translateY(-2px)}
 @media (max-width:700px){.lg__grid{row-gap:48px;column-gap:12px}.lg__cf{height:20px}.lg__gh{height:24px}.lg__oa{height:22px}.lg__ca{height:20px}}
-html[data-theme=light] body .hero.hx::after{background:linear-gradient(180deg,rgba(244,244,245,0),rgba(244,244,245,.6) 45%,rgba(244,244,245,.94) 80%,#f4f4f5)}
-html[data-theme=light] body .lg{background:#f4f4f5}html[data-theme=light] .lg__h{color:#0d0d0f}html[data-theme=light] .lg__h>.lg__sub{color:#62626a}html[data-theme=light] .lg__it{color:#0d0d0f}
+html[data-theme=light] body .hero.hx::after{background:linear-gradient(180deg,rgba(244,244,245,0),rgba(244,244,245,.6) 45%,rgba(244,244,245,.94) 80%,var(--bg))}
+html[data-theme=light] body .lg{background:linear-gradient(180deg,var(--bg),#f4f4f5)}html[data-theme=light] .lg__h{color:#0d0d0f}html[data-theme=light] .lg__h>.lg__sub{color:#62626a}html[data-theme=light] .lg__it{color:#0d0d0f}
 @media (prefers-reduced-motion:reduce){.lg-rv{transition:none!important;opacity:1!important;transform:none!important;filter:none!important}}
 </style>
 </head>
