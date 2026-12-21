@@ -4,3 +4,4 @@ node_modules/
 !voz/*.wav
 *_sfx.json
 !intro_sfx.json
+!sfx_parceria/*.wav

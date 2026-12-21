@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ClubPay × DarkSheep — Parceria</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#000;overflow:hidden}
+#wrap{position:fixed;inset:0;display:grid;place-items:center}
+#v{position:relative;width:1080px;height:1920px;flex:none;overflow:hidden;background:#000;color:#eee;
+  font-family:"Inter Display","Inter",Arial,sans-serif;transform-origin:center}
+.abs{position:absolute}
+#cena{position:absolute;inset:0;will-change:transform}
+/* fundo metálico */
+#fundo{inset:0;background:radial-gradient(70% 42% at 50% 44%,#2e2e31 0,#151517 45%,#070708 75%,#000 100%)}
+#escova{inset:0;opacity:.09;mix-blend-mode:screen}
+#conico{left:50%;top:44%;width:2600px;height:2600px;margin:-1300px 0 0 -1300px;opacity:.5;mix-blend-mode:screen;
+  background:conic-gradient(from 0deg,transparent 0deg,#ffffff14 18deg,transparent 40deg,transparent 150deg,#ffffff0d 175deg,transparent 200deg,transparent 300deg,#ffffff10 320deg,transparent 345deg)}
+#luz{left:50%;top:860px;width:1400px;height:1400px;margin:-700px 0 0 -700px;border-radius:50%;
+  background:radial-gradient(closest-side,#ffffff30,#ffffff0c 45%,transparent 70%)}
+#vinheta{inset:0;background:radial-gradient(85% 60% at 50% 46%,transparent 55%,#000c 100%);pointer-events:none}
+#grao{inset:-64px;opacity:.07;mix-blend-mode:overlay;pointer-events:none}
+/* órbita */
+#orbita{left:0;top:0;width:1080px;height:1920px;overflow:visible}
+/* logos */
+.logo{left:0;top:0;will-change:transform,opacity,filter}
+.logo svg{display:block;width:100%;height:auto;overflow:visible}
+#ovelha{width:470px}
+#club{width:660px}
+.fant{left:0;top:0;opacity:0;filter:blur(3px)}
+.fant svg{display:block;width:100%;height:auto}
+/* impacto */
+#flash{inset:0;opacity:0;background:radial-gradient(60% 40% at 50% 44.8%,#fff 0,#ffffffd0 25%,#ffffff40 60%,transparent 100%)}
+#anel{left:540px;top:860px;width:300px;height:300px;margin:-150px 0 0 -150px;border-radius:50%;border:6px solid #fff;opacity:0;
+  box-shadow:0 0 40px #fff8,inset 0 0 40px #fff6}
+#faisca{left:0;top:0}
+/* tipografia */
+.prata{background:linear-gradient(180deg,#ffffff 0%,#e6e6e6 38%,#8d8d8d 50%,#f4f4f4 60%,#b4b4b4 82%,#e9e9e9 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+#selo{left:0;right:0;top:268px;display:flex;align-items:center;justify-content:center;gap:28px;opacity:0}
+#selo span{font:600 28px/1 "Inter",sans-serif;letter-spacing:.55em;margin-right:-.55em;color:#bdbdbd}
+#selo i{display:block;height:2px;width:120px;background:linear-gradient(90deg,transparent,#d9d9d9)}
+#selo i+span+i{background:linear-gradient(270deg,transparent,#d9d9d9)}
+#xis{left:540px;top:862px;width:0;height:0}
+#xis .b{position:absolute;left:-52px;top:-5px;width:104px;height:10px;border-radius:5px;
+  background:linear-gradient(180deg,#fff,#cfcfcf 40%,#6d6d6d 55%,#e8e8e8 75%,#9a9a9a)}
+#xis .l{position:absolute;top:-1px;height:2px;width:0}
+#xis .l.e{right:86px;background:linear-gradient(270deg,#cfcfcf,transparent)}
+#xis .l.d{left:86px;background:linear-gradient(90deg,#cfcfcf,transparent)}
+#txt{left:0;right:0;top:1290px;text-align:center}
+#l1{display:flex;justify-content:center;gap:34px;font:700 66px/1 "Inter",sans-serif;letter-spacing:.24em;margin-right:-.24em}
+#l1 b{display:inline-block;opacity:0}
+#l2{position:relative;display:inline-block;margin-top:34px;font:900 158px/1 "Inter Display","Inter",sans-serif;letter-spacing:-.02em;opacity:0}
+#l2 .sh{position:absolute;inset:0;color:transparent;-webkit-background-clip:text;background-clip:text;
+  background-image:linear-gradient(105deg,transparent 40%,#ffffffee 50%,transparent 60%);background-size:300% 100%;background-repeat:no-repeat}
+#rodape{left:0;right:0;top:1615px;text-align:center;font:500 26px/1 "Inter",sans-serif;letter-spacing:.42em;margin-right:-.42em;color:#8a8a8a;opacity:0}
+.brilho{width:120px;height:120px;margin:-60px 0 0 -60px;opacity:0;pointer-events:none}
+.brilho::before,.brilho::after{content:"";position:absolute;left:50%;top:50%;width:120px;height:6px;margin:-3px 0 0 -60px;border-radius:3px;
+  background:radial-gradient(closest-side,#fff,#ffffff00)}
+.brilho::after{transform:rotate(90deg)}
+#preto{inset:0;background:#000;pointer-events:none}
+#ctl{position:fixed;left:16px;bottom:14px;font:500 13px "Inter",sans-serif;color:#777}
+</style></head><body>
+<div id="wrap"><div id="v">
+  <div id="cena">
+    <div class="abs" id="fundo"></div>
+    <canvas class="abs" id="escova" width="1080" height="1920"></canvas>
+    <div class="abs" id="conico"></div>
+    <div class="abs" id="luz"></div>
+    <svg class="abs" id="orbita" viewBox="0 0 1080 1920"><defs><linearGradient id="gO" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
+      <ellipse id="elip" cx="540" cy="860" rx="420" ry="170" fill="none" stroke="url(#gO)" stroke-width="2" opacity="0"/></svg>
+    <div class="abs" id="fantasmas"></div>
+    <div class="abs logo" id="club"></div>
+    <div class="abs logo" id="ovelha"></div>
+    <div class="abs" id="selo"><i></i><span>PARCERIA OFICIAL</span><i></i></div>
+    <div class="abs" id="xis"><i class="l e"></i><i class="l d"></i><i class="b" id="xb1"></i><i class="b" id="xb2"></i></div>
+    <div class="abs" id="txt">
+      <div id="l1"><b class="prata">AGORA</b><b class="prata">SOMOS</b></div>
+      <div id="l2"><span class="prata">PARCEIROS</span><span class="sh">PARCEIROS</span></div>
+    </div>
+    <div class="abs" id="rodape">CLUBPAY × DARKSHEEP</div>
+    <div class="abs brilho" id="br1"></div>
+    <div class="abs brilho" id="br2"></div>
+    <div class="abs" id="anel"></div>
+    <canvas class="abs" id="faisca" width="1080" height="1920"></canvas>
+    <div class="abs" id="flash"></div>
+  </div>
+  <div class="abs" id="grao"></div>
+  <div class="abs" id="vinheta"></div>
+  <div class="abs" id="preto"></div>
+</div></div>
+<div id="ctl">clique para recomeçar</div>
+<script src="parceria/logos.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const prog=(t,a,b)=>clamp((t-a)/(b-a));
+const lerp=(a,b,k)=>a+(b-a)*k;
+const eOut=k=>1-Math.pow(1-k,3), eIn=k=>k*k*k, eIO=k=>k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;
+const eBack=k=>{const c=1.5;return 1+(c+1)*Math.pow(k-1,3)+c*Math.pow(k-1,2)};
+let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+
+// ---------- linha do tempo (segundos) ----------
+const T={orb0:.15, choque:2.7, assenta:.62, engr:3.45, w1:4.25, w2:4.55, w3:4.9, rod:5.5, brilho:6.05, sai:8.55, fim:9.6};
+const DUR=T.fim+.2; window.DUR=DUR;
+window.SFX=[
+  {t:0, k:"low_rise", g:.9},
+  {t:.62, k:"riser", g:.75},
+  {t:T.choque-.95, k:"inercia", g:1},
+  {t:T.choque-.02, k:"brilho", g:1},
+  {t:T.engr, k:"engrenagem", g:.9},
+  {t:T.w1, k:"tecla", g:1},{t:T.w2, k:"tecla", g:1},{t:T.w3, k:"tecla", g:1.1},
+  {t:T.rod, k:"tecla", g:.6},
+  {t:T.brilho-.03, k:"brilho", g:.7},
+  {t:T.sai-.1, k:"low_rise", g:.6, rev:1}
+];
+
+// ---------- logos (SVG vetorizado, sem fundo) com acabamento metálico ----------
+function grad(id,stops,v=true){return `<linearGradient id="${id}" x1="0" y1="0" x2="${v?0:1}" y2="${v?1:0}">`+
+  stops.map(([o,c])=>`<stop offset="${o}" stop-color="${c}"/>`).join("")+`</linearGradient>`}
+function sheenDef(id){return `<linearGradient id="${id}" x1="0" y1="0" x2="1" y2=".55"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="0" stop-color="#fff" stop-opacity=".85"/><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>`}
+function montar(alvo,svgTxt,defs,pinta,sheenId,sheenSel){
+  alvo.innerHTML=svgTxt;const s=alvo.querySelector("svg");
+  s.insertAdjacentHTML("afterbegin",`<defs>${defs}${sheenDef(sheenId)}</defs>`);
+  pinta(s);
+  const g=document.createElementNS("http://www.w3.org/2000/svg","g");
+  s.querySelectorAll(sheenSel).forEach(p=>{const c=p.cloneNode();c.removeAttribute("class");c.setAttribute("fill",`url(#${sheenId})`);g.appendChild(c)});
+  s.appendChild(g);return [...s.querySelectorAll(`#${sheenId} stop`)];
+}
+const shOv=montar($("ovelha"),LOGOS.sheep,
+  grad("gW",[[0,"#ffffff"],[.42,"#ececec"],[.5,"#b3b3b3"],[.6,"#f6f6f6"],[1,"#a2a2a2"]])+grad("gT",[[0,"#a9a9a9"],[1,"#555"]]),
+  s=>{s.querySelector(".sil").setAttribute("fill","#040404");s.querySelector(".wht").setAttribute("fill","url(#gW)");s.querySelector(".tng").setAttribute("fill","url(#gT)")},
+  "shO",".wht");
+const shCl=montar($("club"),LOGOS.club,
+  grad("gC",[[0,"#d6d6d6"],[.45,"#8f8f8f"],[.52,"#474747"],[.78,"#7c7c7c"],[1,"#5c5c5c"]])+grad("gP",[[0,"#ffffff"],[.44,"#dedede"],[.5,"#8b8b8b"],[.58,"#f7f7f7"],[1,"#bcbcbc"]]),
+  s=>{s.querySelector(".club").setAttribute("fill","url(#gC)");s.querySelector(".pay").setAttribute("fill","url(#gP)")},
+  "shC",".club,.pay");
+function brilhoEm(stops,p){const w=.13;stops[1].setAttribute("offset",clamp(p-w));stops[2].setAttribute("offset",clamp(p));stops[3].setAttribute("offset",clamp(p+w))}
+
+// fantasmas (rastro do giro): só a silhueta, em branco
+const FN=4, fant={ov:[],cl:[]};
+for(let k=0;k<FN;k++){
+  for(const [n,txt,w,sel] of [["ov",LOGOS.sheep,470,".sil"],["cl",LOGOS.club,660,".club,.pay"]]){
+    const d=document.createElement("div");d.className="abs fant";d.style.width=w+"px";d.innerHTML=txt;
+    d.querySelectorAll("path").forEach(p=>{if(p.matches(sel))p.setAttribute("fill","#fff");else p.remove()});
+    $("fantasmas").appendChild(d);fant[n].push(d);
+  }
+}
+
+// textura escovada + grão
+(function(){const c=$("escova").getContext("2d");for(let y=0;y<1920;y+=2){const l=Math.floor(rnd()*255);c.fillStyle=`rgba(${l},${l},${l},${.3+rnd()*.7})`;
+  c.fillRect(0,y,1080,1+Math.floor(rnd()*2))}
+  const cv=document.createElement("canvas");cv.width=cv.height=256;const g=cv.getContext("2d"),im=g.createImageData(256,256);
+  for(let i=0;i<im.data.length;i+=4){const v=rnd()*255;im.data[i]=im.data[i+1]=im.data[i+2]=v;im.data[i+3]=255}g.putImageData(im,0,0);
+  $("grao").style.backgroundImage=`url(${cv.toDataURL()})`;})();
+
+// faíscas do choque
+const FA=[];for(let i=0;i<70;i++)FA.push({a:rnd()*Math.PI*2,v:500+rnd()*1500,life:.35+rnd()*.7,w:1+rnd()*2.5,len:20+rnd()*60});
+
+// ---------- posições ----------
+const C={x:540,y:860}, FOV={x:540,y:590,s:1}, FCL={x:540,y:1050,s:1};
+function orbita(t,fase){
+  const u=prog(t,T.orb0,T.choque);
+  const r=250*Math.pow(1-u,1.15);
+  const th=Math.PI+fase+Math.PI*2*2.6*Math.pow(u,2.1);
+  const z=Math.sin(th);
+  return {x:C.x+r*Math.cos(th),y:C.y+r*.55*z,z,u,s:(.78+.14*z)*(.9+.1*u),rot:-14*Math.cos(th)*(1-u*.4)};
+}
+function pose(t,qual){
+  const fase=qual==="ov"?0:Math.PI, fim=qual==="ov"?FOV:FCL;
+  if(t<=T.choque) return orbita(t,fase);
+  const o=orbita(T.choque,fase),k=prog(t,T.choque,T.choque+T.assenta),e=eBack(k);
+  const flut=Math.sin((t-T.choque)*1.7+(qual==="ov"?0:2))*6*prog(t,T.choque+.5,T.choque+1.5);
+  return {x:lerp(C.x,fim.x,e),y:lerp(C.y,fim.y,e)+flut,z:qual==="ov"?1:0,u:1,s:lerp(o.s,fim.s,eOut(k)),rot:lerp(o.rot,0,eOut(k))};
+}
+const W={ov:470,cl:660}, H={ov:470*625/818,cl:660*719/2446};
+function poe(el,p,w,h,extra=""){el.style.transform=`translate(${p.x-w/2}px,${p.y-h/2}px) rotate(${p.rot}deg) scale(${p.s})${extra}`}
+
+function render(t){
+  // entrada em fade e câmera
+  const fin=prog(t,0,.9), apaga=prog(t,T.sai,T.fim);
+  $("preto").style.opacity=Math.max(1-eOut(fin),eIO(apaga));
+  const tc=t-T.choque, tremor=tc>0&&tc<.45?(1-tc/.45)*14:0;
+  const zoom=t<T.choque?lerp(1.1,1.0,eIO(prog(t,0,T.choque))):1+.012*Math.sin((t-T.choque)*.8);
+  $("cena").style.transform=`translate(${Math.sin(t*93)*tremor}px,${Math.cos(t*71)*tremor}px) scale(${zoom})`;
+  $("conico").style.transform=`rotate(${t*14}deg)`;
+  const u=prog(t,T.orb0,T.choque);
+  $("luz").style.opacity=t<T.choque?.25+.75*eIn(u):.55+.45*Math.exp(-tc*3);
+  $("grao").style.backgroundPosition=`${Math.floor(rnd()*256)}px ${Math.floor(rnd()*256)}px`;
+  // elipse da órbita
+  const r=250*Math.pow(1-u,1.15);const el=$("elip");el.setAttribute("rx",Math.max(r,1));el.setAttribute("ry",Math.max(r*.55,1));
+  el.setAttribute("opacity",t<T.choque?.6*prog(t,.2,.9)*(1-u):0);
+
+  // logos
+  const vis=clamp(t/.8), blur=(1-eOut(vis))*14;
+  for(const [n,id] of [["ov","ovelha"],["cl","club"]]){
+    const p=pose(t,n),e=$(id);
+    poe(e,p,W[n],H[n]);
+    e.style.opacity=vis;
+    e.style.zIndex=p.z>0?3:2;
+    const luz=t<T.choque?.7+.3*(p.z+1)/2:1;
+    e.style.filter=`blur(${blur}px) brightness(${luz}) drop-shadow(0 18px 30px rgba(0,0,0,.65))`;
+    // rastro
+    const vel=Math.pow(u,1.4)*(t<T.choque?1:0);
+    fant[n].forEach((f,k)=>{const q=pose(t-(k+1)*.028,n);poe(f,q,W[n],H[n]);f.style.opacity=vel*(.42-.09*k)*vis;f.style.zIndex=1});
+  }
+  // choque: flash, anel e faíscas
+  $("flash").style.opacity=tc<0?Math.pow(prog(t,T.choque-.12,T.choque),2)*.9:.95*Math.exp(-tc*7);
+  const ka=prog(t,T.choque,T.choque+.7);$("anel").style.opacity=ka>0&&ka<1?(1-ka)*.9:0;$("anel").style.transform=`scale(${.3+eOut(ka)*5})`;$("anel").style.borderWidth=(6*(1-ka)+1)+"px";
+  const fc=$("faisca").getContext("2d");fc.clearRect(0,0,1080,1920);
+  if(tc>0&&tc<1.2){fc.lineCap="round";for(const f of FA){const k=tc/f.life;if(k>=1)continue;const d=f.v*(1-Math.exp(-tc*3.2))/3.2,dx=Math.cos(f.a),dy=Math.sin(f.a);
+    const x=C.x+dx*d,y=C.y+dy*d,L=f.len*(1-k);fc.strokeStyle=`rgba(255,255,255,${(1-k)*.95})`;fc.lineWidth=f.w;fc.beginPath();fc.moveTo(x,y);fc.lineTo(x-dx*L,y-dy*L);fc.stroke()}}
+
+  // selo + × girando como engrenagem (em passos, no ritmo dos cliques)
+  const ge=prog(t,T.engr,T.engr+.75), passo=Math.floor(ge*12)/12;
+  const xs=eBack(prog(t,T.engr,T.engr+.3));
+  $("xb1").style.transform=`rotate(${45+180*(1-passo)}deg) scale(${xs})`;$("xb2").style.transform=`rotate(${-45+180*(1-passo)}deg) scale(${xs})`;
+  $("xb1").style.opacity=$("xb2").style.opacity=clamp(xs);
+  document.querySelectorAll("#xis .l").forEach(l=>l.style.width=(eOut(ge)*300)+"px");
+  const se=eOut(prog(t,T.engr+.1,T.engr+.9));
+  $("selo").style.opacity=se;$("selo").querySelector("span").style.letterSpacing=lerp(1.1,.55,se)+"em";
+  $("selo").querySelectorAll("i").forEach(i=>i.style.width=(se*120)+"px");
+
+  // palavras no ritmo das teclas
+  [...$("l1").children].forEach((b,i)=>{const k=prog(t,[T.w1,T.w2][i],[T.w1,T.w2][i]+.22);b.style.opacity=k;
+    b.style.transform=`translateY(${(1-eOut(k))*26}px) scale(${lerp(1.25,1,eOut(k))})`;b.style.filter=`blur(${(1-k)*10}px)`});
+  const k3=prog(t,T.w3,T.w3+.3);$("l2").style.opacity=k3;$("l2").style.transform=`scale(${lerp(1.35,1,eBack(k3))})`;$("l2").style.filter=`blur(${(1-k3)*14}px)`;
+  const kr=prog(t,T.rod,T.rod+.5);$("rodape").style.opacity=eOut(kr)*.9;$("rodape").style.transform=`translateY(${(1-eOut(kr))*14}px)`;
+
+  // brilho metálico passando (no choque e no "brilho" final)
+  const b1=prog(t,T.choque+.05,T.choque+.85), b2=prog(t,T.brilho,T.brilho+1.0);
+  const pb=b2>0?eIO(b2)*1.5-.25:b1>0?eIO(b1)*1.5-.25:-1;
+  brilhoEm(shOv,pb);brilhoEm(shCl,pb);
+  $("l2").querySelector(".sh").style.backgroundPosition=`${lerp(140,-40,eIO(b2))}% 0`;
+  // estrelinhas
+  for(const [id,x,y,t0] of [["br1",FOV.x+120,FOV.y-110,T.brilho+.25],["br2",FCL.x+300,FCL.y-55,T.brilho+.55]]){
+    const k=prog(t,t0,t0+.5),a=Math.sin(k*Math.PI);$(id).style.opacity=a;$(id).style.transform=`translate(${x}px,${y}px) rotate(${k*90}deg) scale(${a})`;
+  }
+}
+window.render=render;
+
+function fit(){const s=Math.min(innerWidth/1080,innerHeight/1920);$("v").style.transform=`scale(${s})`}
+addEventListener("resize",fit);
+if(location.search.includes("render")){$("ctl").remove()}
+else{fit();let t0=performance.now();addEventListener("click",()=>t0=performance.now());
+  (function loop(now){render(Math.min((now-t0)/1000,DUR));requestAnimationFrame(loop)})(t0)}
+render(0);
+</script>
+</body></html>
