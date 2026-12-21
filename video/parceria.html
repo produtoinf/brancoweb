@@ -9,13 +9,14 @@ html,body{height:100%;background:#000;overflow:hidden}
   font-family:"Inter Display","Inter",Arial,sans-serif;transform-origin:center}
 .abs{position:absolute}
 #cena{position:absolute;inset:0;will-change:transform}
-/* fundo metálico */
-#fundo{inset:0;background:radial-gradient(70% 42% at 50% 44%,#2e2e31 0,#151517 45%,#070708 75%,#000 100%)}
-#escova{inset:0;opacity:.09;mix-blend-mode:screen}
-#conico{left:50%;top:44%;width:2600px;height:2600px;margin:-1300px 0 0 -1300px;opacity:.5;mix-blend-mode:screen;
-  background:conic-gradient(from 0deg,transparent 0deg,#ffffff14 18deg,transparent 40deg,transparent 150deg,#ffffff0d 175deg,transparent 200deg,transparent 300deg,#ffffff10 320deg,transparent 345deg)}
-#luz{left:50%;top:860px;width:1400px;height:1400px;margin:-700px 0 0 -700px;border-radius:50%;
-  background:radial-gradient(closest-side,#ffffff30,#ffffff0c 45%,transparent 70%)}
+/* fundo: estúdio escuro com luz de cima para baixo */
+#fundo{inset:0;background:linear-gradient(180deg,#121214 0%,#0b0b0c 40%,#060607 75%,#030303 100%)}
+#parede{left:50%;top:780px;width:1500px;height:1700px;margin:-850px 0 0 -750px;border-radius:50%;
+  background:radial-gradient(closest-side,#ffffff2e,#ffffff14 40%,#ffffff05 70%,transparent 100%)}
+#feixe,#raios,#raios2,#poeira{left:0;top:0;mix-blend-mode:screen}
+#fonte{left:50%;top:-40px;width:900px;height:360px;margin-left:-450px;mix-blend-mode:screen;
+  background:radial-gradient(50% 50% at 50% 30%,#ffffffff 0,#fffdf6cc 10%,#ffffff40 35%,transparent 70%)}
+#lente{left:0;right:0;top:40px;height:6px;mix-blend-mode:screen;background:radial-gradient(50% 50% at 50% 50%,#ffffffaa,transparent 70%);filter:blur(2px)}
 #vinheta{inset:0;background:radial-gradient(85% 60% at 50% 46%,transparent 55%,#000c 100%);pointer-events:none}
 #grao{inset:-64px;opacity:.07;mix-blend-mode:overlay;pointer-events:none}
 /* órbita */
@@ -36,7 +37,7 @@ html,body{height:100%;background:#000;overflow:hidden}
 .prata{background:linear-gradient(180deg,#ffffff 0%,#e6e6e6 38%,#8d8d8d 50%,#f4f4f4 60%,#b4b4b4 82%,#e9e9e9 100%);
   -webkit-background-clip:text;background-clip:text;color:transparent}
 #selo{left:0;right:0;top:268px;display:flex;align-items:center;justify-content:center;gap:28px;opacity:0}
-#selo span{font:600 28px/1 "Inter",sans-serif;letter-spacing:.55em;margin-right:-.55em;color:#bdbdbd}
+#selo span{font:700 28px/1 "Inter",sans-serif;letter-spacing:.55em;margin-right:-.55em;color:#fff;text-shadow:0 2px 14px #000,0 0 4px #000c}
 #selo i{display:block;height:2px;width:120px;background:linear-gradient(90deg,transparent,#d9d9d9)}
 #selo i+span+i{background:linear-gradient(270deg,transparent,#d9d9d9)}
 #xis{left:540px;top:862px;width:0;height:0}
@@ -62,9 +63,13 @@ html,body{height:100%;background:#000;overflow:hidden}
 <div id="wrap"><div id="v">
   <div id="cena">
     <div class="abs" id="fundo"></div>
-    <canvas class="abs" id="escova" width="1080" height="1920"></canvas>
-    <div class="abs" id="conico"></div>
-    <div class="abs" id="luz"></div>
+    <div class="abs" id="parede"></div>
+    <canvas class="abs" id="feixe" width="1080" height="1920"></canvas>
+    <canvas class="abs" id="raios" width="1080" height="1920"></canvas>
+    <canvas class="abs" id="raios2" width="1080" height="1920"></canvas>
+    <canvas class="abs" id="poeira" width="1080" height="1920"></canvas>
+    <div class="abs" id="fonte"></div>
+    <div class="abs" id="lente"></div>
     <svg class="abs" id="orbita" viewBox="0 0 1080 1920"><defs><linearGradient id="gO" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
       <ellipse id="elip" cx="540" cy="860" rx="420" ry="170" fill="none" stroke="url(#gO)" stroke-width="2" opacity="0"/></svg>
     <div class="abs" id="fantasmas"></div>
@@ -126,12 +131,12 @@ function montar(alvo,svgTxt,defs,pinta,sheenId,sheenSel){
   s.appendChild(g);return [...s.querySelectorAll(`#${sheenId} stop`)];
 }
 const shOv=montar($("ovelha"),LOGOS.sheep,
-  grad("gW",[[0,"#ffffff"],[.42,"#ececec"],[.5,"#b3b3b3"],[.6,"#f6f6f6"],[1,"#a2a2a2"]])+grad("gT",[[0,"#a9a9a9"],[1,"#555"]]),
-  s=>{s.querySelector(".sil").setAttribute("fill","#040404");s.querySelector(".wht").setAttribute("fill","url(#gW)");s.querySelector(".tng").setAttribute("fill","url(#gT)")},
+  "",
+  s=>{s.querySelector(".sil").setAttribute("fill","#000");s.querySelector(".wht").setAttribute("fill","#fff")},
   "shO",".wht");
 const shCl=montar($("club"),LOGOS.club,
-  grad("gC",[[0,"#d6d6d6"],[.45,"#8f8f8f"],[.52,"#474747"],[.78,"#7c7c7c"],[1,"#5c5c5c"]])+grad("gP",[[0,"#ffffff"],[.44,"#dedede"],[.5,"#8b8b8b"],[.58,"#f7f7f7"],[1,"#bcbcbc"]]),
-  s=>{s.querySelector(".club").setAttribute("fill","url(#gC)");s.querySelector(".pay").setAttribute("fill","url(#gP)")},
+  grad("gP",[[0,"#f8941f"],[1,"#ea6304"]]),
+  s=>{s.querySelector(".club").setAttribute("fill","#4f1803");s.querySelector(".pay").setAttribute("fill","url(#gP)")},
   "shC",".club,.pay");
 function brilhoEm(stops,p){const w=.13;stops[1].setAttribute("offset",clamp(p-w));stops[2].setAttribute("offset",clamp(p));stops[3].setAttribute("offset",clamp(p+w))}
 
@@ -145,12 +150,29 @@ for(let k=0;k<FN;k++){
   }
 }
 
-// textura escovada + grão
-(function(){const c=$("escova").getContext("2d");for(let y=0;y<1920;y+=2){const l=Math.floor(rnd()*255);c.fillStyle=`rgba(${l},${l},${l},${.3+rnd()*.7})`;
-  c.fillRect(0,y,1080,1+Math.floor(rnd()*2))}
-  const cv=document.createElement("canvas");cv.width=cv.height=256;const g=cv.getContext("2d"),im=g.createImageData(256,256);
-  for(let i=0;i<im.data.length;i+=4){const v=rnd()*255;im.data[i]=im.data[i+1]=im.data[i+2]=v;im.data[i+3]=255}g.putImageData(im,0,0);
+// luz de cima: cone volumétrico, raios e poeira no ar + grão
+const AX=540, AY=-140;
+(function(){
+  const f=$("feixe").getContext("2d");f.filter="blur(46px)";
+  const g=f.createLinearGradient(0,0,0,1920);g.addColorStop(0,"rgba(255,253,246,.62)");g.addColorStop(.35,"rgba(255,255,255,.22)");g.addColorStop(.75,"rgba(255,255,255,.07)");g.addColorStop(1,"rgba(255,255,255,0)");
+  f.fillStyle=g;f.beginPath();f.moveTo(AX-70,AY);f.lineTo(AX+70,AY);f.lineTo(AX+760,1980);f.lineTo(AX-760,1980);f.closePath();f.fill();
+  f.filter="blur(22px)";const g2=f.createLinearGradient(0,0,0,1500);g2.addColorStop(0,"rgba(255,255,255,.45)");g2.addColorStop(1,"rgba(255,255,255,0)");
+  f.fillStyle=g2;f.beginPath();f.moveTo(AX-30,AY);f.lineTo(AX+30,AY);f.lineTo(AX+300,1500);f.lineTo(AX-300,1500);f.closePath();f.fill();
+  for(const [id,n] of [["raios",46],["raios2",38]]){const c=$(id).getContext("2d");c.filter="blur(7px)";
+    for(let i=0;i<n;i++){const a=(rnd()*2-1)*.36,w=.004+rnd()*.018,L=1500+rnd()*700,al=.025+rnd()*.07;
+      const gr=c.createLinearGradient(0,AY,0,AY+L);gr.addColorStop(0,`rgba(255,255,255,${al*1.6})`);gr.addColorStop(1,"rgba(255,255,255,0)");c.fillStyle=gr;
+      c.beginPath();c.moveTo(AX,AY);c.lineTo(AX+Math.sin(a-w)*L,AY+Math.cos(a-w)*L);c.lineTo(AX+Math.sin(a+w)*L,AY+Math.cos(a+w)*L);c.closePath();c.fill()}}
+  const cv=document.createElement("canvas");cv.width=cv.height=256;const gn=cv.getContext("2d"),im=gn.createImageData(256,256);
+  for(let i=0;i<im.data.length;i+=4){const v=rnd()*255;im.data[i]=im.data[i+1]=im.data[i+2]=v;im.data[i+3]=255}gn.putImageData(im,0,0);
   $("grao").style.backgroundImage=`url(${cv.toDataURL()})`;})();
+
+// poeira suspensa no feixe
+const PO=[];for(let i=0;i<170;i++){const big=i<10;PO.push({x:rnd(),y:rnd(),z:rnd(),s:big?6+rnd()*10:.6+rnd()*2.2,big,vx:(rnd()-.5)*14,vy:-6+rnd()*14,fx:rnd()*6,a:.25+rnd()*.75})}
+function poeira(t){const c=$("poeira").getContext("2d");c.clearRect(0,0,1080,1920);
+  for(const p of PO){let y=((p.y*2000+p.vy*t)%2000+2000)%2000-40, x=p.x*1080+p.vx*t+Math.sin(t*.7+p.fx)*10;
+    const dx=Math.abs(x-AX)/((y-AY)*.42+40);if(dx>1)continue;const m=(1-dx*dx)*Math.max(0,1-y/1900)*p.a;
+    if(p.big){const g=c.createRadialGradient(x,y,0,x,y,p.s);g.addColorStop(0,`rgba(255,255,255,${m*.14})`);g.addColorStop(1,"rgba(255,255,255,0)");c.fillStyle=g;c.beginPath();c.arc(x,y,p.s,0,7);c.fill()}
+    else{c.fillStyle=`rgba(255,255,255,${m*.8})`;c.beginPath();c.arc(x,y,p.s,0,7);c.fill()}}}
 
 // faíscas do choque
 const FA=[];for(let i=0;i<70;i++)FA.push({a:rnd()*Math.PI*2,v:500+rnd()*1500,life:.35+rnd()*.7,w:1+rnd()*2.5,len:20+rnd()*60});
@@ -181,9 +203,13 @@ function render(t){
   const tc=t-T.choque, tremor=tc>0&&tc<.45?(1-tc/.45)*14:0;
   const zoom=t<T.choque?lerp(1.1,1.0,eIO(prog(t,0,T.choque))):1+.012*Math.sin((t-T.choque)*.8);
   $("cena").style.transform=`translate(${Math.sin(t*93)*tremor}px,${Math.cos(t*71)*tremor}px) scale(${zoom})`;
-  $("conico").style.transform=`rotate(${t*14}deg)`;
+  const liga=t<.12?0:Math.min(1,(t-.12)/.5)*(t<.5?.75+.25*Math.sin(t*90):1);
+  for(const id of ["feixe","fonte","lente","parede"])$(id).style.opacity=liga;
+  $("raios").style.opacity=liga*(.65+.35*Math.sin(t*1.3));$("raios2").style.opacity=liga*(.65+.35*Math.sin(t*1.7+2));
+  $("raios").style.transform=`rotate(${Math.sin(t*.4)*1.2}deg)`;$("raios2").style.transform=`rotate(${Math.sin(t*.33+1)*-1.4}deg)`;
+  $("raios").style.transformOrigin=$("raios2").style.transformOrigin=`${AX}px ${AY}px`;
+  $("poeira").style.opacity=liga;poeira(t);
   const u=prog(t,T.orb0,T.choque);
-  $("luz").style.opacity=t<T.choque?.25+.75*eIn(u):.55+.45*Math.exp(-tc*3);
   $("grao").style.backgroundPosition=`${Math.floor(rnd()*256)}px ${Math.floor(rnd()*256)}px`;
   // elipse da órbita
   const r=250*Math.pow(1-u,1.15);const el=$("elip");el.setAttribute("rx",Math.max(r,1));el.setAttribute("ry",Math.max(r*.55,1));
@@ -197,7 +223,7 @@ function render(t){
     e.style.opacity=vis;
     e.style.zIndex=p.z>0?3:2;
     const luz=t<T.choque?.7+.3*(p.z+1)/2:1;
-    e.style.filter=`blur(${blur}px) brightness(${luz}) drop-shadow(0 18px 30px rgba(0,0,0,.65))`;
+    e.style.filter=`blur(${blur}px) brightness(${luz})`+(n==="cl"?" drop-shadow(0 0 1.5px rgba(255,255,255,.7)) drop-shadow(0 0 22px rgba(255,255,255,.22))":"")+" drop-shadow(0 26px 30px rgba(0,0,0,.7))";
     // rastro
     const vel=Math.pow(u,1.4)*(t<T.choque?1:0);
     fant[n].forEach((f,k)=>{const q=pose(t-(k+1)*.028,n);poe(f,q,W[n],H[n]);f.style.opacity=vel*(.42-.09*k)*vis;f.style.zIndex=1});

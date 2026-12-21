@@ -28,7 +28,7 @@ MOTION DO SAAS (PB: video/branco-saas-18s-pb.mp4; laranja antiga de 16 s: video/
     FPS=60 node render.mjs "saas.html?pb" 1920 1080 saas_pb
     ffmpeg -y -i saas_pb_mudo.mp4 -i saas.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 256k -shortest -movflags +faststart ../branco-saas-18s-pb.mp4
 
-PARCERIA CLUBPAY × DARKSHEEP (video/parceria-clubpay-darksheep.mp4) — 9,8 s, 1080x1920, 60 fps, preto e branco metálico
+PARCERIA CLUBPAY × DARKSHEEP (video/parceria-clubpay-darksheep.mp4) — 9,8 s, 1080x1920, 60 fps; logos nas cores originais, fundo escuro com luz de cima (feixe, raios e poeira)
   Página: video/parceria.html (abra no navegador para ver tocando; clique para recomeçar)
   Logos sem fundo: video/parceria/ (darksheep.svg/.png, clubpay.svg/.png); logos.js = as duas SVG para a página
     (vetorizadas com build/logo_darksheep.py e build/logo_clubpay.py, que precisam de potracer + scipy)
