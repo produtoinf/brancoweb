@@ -1,0 +1,87 @@
+1
+00:00:03,000 --> 00:00:04,988
+Novidade na DarkSheep!
+
+2
+00:00:05,299 --> 00:00:08,007
+Seu cartão fidelidade agora é digital.
+
+3
+00:00:08,731 --> 00:00:11,242
+Em parceria com a ClubPay, a DarkSheep
+
+4
+00:00:11,262 --> 00:00:13,378
+trouxe uma nova maneira de você aproveitar
+
+5
+00:00:13,398 --> 00:00:14,364
+suas compras.
+
+6
+00:00:14,445 --> 00:00:15,655
+Funciona assim.
+
+7
+00:00:16,258 --> 00:00:16,877
+Um:
+
+8
+00:00:16,897 --> 00:00:19,361
+peça o seu cartão na loja e acesse direto
+
+9
+00:00:19,381 --> 00:00:20,521
+pelo celular.
+
+10
+00:00:21,050 --> 00:00:21,668
+Dois:
+
+11
+00:00:21,688 --> 00:00:24,525
+a cada compra elegível, ela é registrada
+
+12
+00:00:24,545 --> 00:00:25,592
+no seu cartão.
+
+13
+00:00:25,946 --> 00:00:26,646
+Três:
+
+14
+00:00:26,666 --> 00:00:28,759
+acompanhe o seu progresso na tela, sempre
+
+15
+00:00:28,779 --> 00:00:29,594
+que quiser.
+
+16
+00:00:30,059 --> 00:00:30,829
+Quatro:
+
+17
+00:00:30,849 --> 00:00:32,152
+completou o cartão?
+
+18
+00:00:32,172 --> 00:00:34,683
+É só resgatar a sua recompensa na loja,
+
+19
+00:00:34,703 --> 00:00:36,726
+de acordo com as regras do programa.
+
+20
+00:00:37,470 --> 00:00:39,725
+Conheça o cartão fidelidade digital
+
+21
+00:00:39,745 --> 00:00:39,651
+da DarkSheep.
+
+22
+00:00:39,671 --> 00:00:41,369
+Peça o seu na loja!
