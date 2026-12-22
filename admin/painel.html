@@ -544,7 +544,7 @@ tr.ign td{opacity:.45}
             </div>
           </div>
           <div class="pc__pe">
-            <label class="pc__fonte"><span>Fonte</span><select name="fonte" id="pFonte"><option value="tomtom">TomTom</option><option value="here">HERE</option><option value="serperMaps">Serper (Google Maps)</option><option value="google">Google Maps</option><option value="yelp">Yelp (EUA)</option><option value="osm">OpenStreetMap (grátis, poucos dados)</option></select></label>
+            <label class="pc__fonte"><span>Fonte</span><select name="fonte" id="pFonte"><option value="auto">Automática (soma as fontes grátis)</option><option value="tomtom">TomTom</option><option value="here">HERE</option><option value="serperMaps">Serper (Google Maps)</option><option value="google">Google Maps</option><option value="yelp">Yelp (EUA)</option><option value="osm">OpenStreetMap (grátis, poucos dados)</option></select></label>
             <label class="sw"><input type="checkbox" id="pCel"><i></i><span>só com celular/WhatsApp</span></label>
             <label class="sw"><input type="checkbox" id="pSem"><i></i><span>só sem site próprio</span></label>
             <button class="solid pc__ir" id="bBusca"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Buscar estabelecimentos</span></button>
@@ -1055,9 +1055,9 @@ async function carregaProspec(){
   MSG_PADRAO.pt={sem:MSG_SEM,com:MSG_COM};
   msgsNaTela=false;for(const i of ['pt','en','es']){const suf=i==='pt'?'':'_'+i;MSGS[i]={sem:pCfg['msg_semsite'+suf]||MSG_PADRAO[i].sem,com:pCfg['msg_comsite'+suf]||MSG_PADRAO[i].com,age:pCfg['msg_agencia'+suf]||(window.SESSAO?.site?MSG_AGE[i]:'')}}
   mostraMsgs(idiomaDoPais($('#fBusca').pais.value));
-  const FONTES=[['serperMaps','Serper (Google Maps, com telefone)','SERPER_KEY'],['google','Google Maps','GOOGLE_PLACES_KEY'],['tomtom','TomTom (grátis, 2.500/dia)','TOMTOM_KEY'],['here','HERE (grátis, 1.000/dia)','HERE_KEY'],['yelp','Yelp (EUA e Canadá, com telefone)','YELP_KEY']];
+  const FONTES=[['serperMaps','Serper (Google Maps, gasta créditos)','SERPER_KEY'],['google','Google Maps oficial (cota grátis no mês)','GOOGLE_PLACES_KEY'],['tomtom','TomTom (plano grátis)','TOMTOM_KEY'],['here','HERE (plano grátis)','HERE_KEY'],['yelp','Yelp (EUA e Canadá, com telefone)','YELP_KEY']];
   FONTES.forEach(([id,nome,chave])=>{const o=$('#pFonte').querySelector('[value='+id+']');o.disabled=!pCfg[id];o.textContent=pCfg[id]?nome:nome+' · falta a chave '+chave});
-  if(!$('#pFonte').dataset.ok){const melhor=FONTES.map(x=>x[0]).find(id=>pCfg[id])||'osm';$('#pFonte').value=melhor;$('#pFonte').dataset.ok=1}
+  if(!$('#pFonte').dataset.ok){$('#pFonte').value='auto';$('#pFonte').dataset.ok=1}
   try{const f=await api('/api/followup');fu=f;pJaSalvos=new Map();f.contatos.forEach(c=>{if(c.telefone)pJaSalvos.set('t'+c.telefone,c.id);pJaSalvos.set('n'+semAcento(c.nome)+'|'+semAcento(c.cidade||''),c.id)})}catch(e){}
   await carregaDemos();
   desenhaPros();
@@ -1074,7 +1074,7 @@ $('#sMsgs').onclick=async()=>{guardaMsgs();const b={};for(const i of ['pt','en',
 const jaSalvo=x=>pJaSalvos.get('t'+x.telefone)||pJaSalvos.get('n'+semAcento(x.nome)+'|'+semAcento(x.cidade||''));
 const msgPara=x=>{guardaMsgs();const i=pros.idioma||'pt',m=MSGS[i]||MSGS.pt,pad={pt:['negócios','sua cidade'],en:['businesses','your area'],es:['negocios','tu ciudad']}[i];
   return ((ehAgencia()&&m.age?m.age:x.site?m.com:m.sem)||'').replace(/\{nome\}/g,x.nome).replace(/\{nicho\}/g,((i==='en'&&pros.nichoEn)||pros.nicho||pad[0]).toLowerCase()).replace(/\{cidade\}/g,x.cidade||pad[1]).replace(/\{site\}/g,x.site||'')};
-const NOME_FONTE=f=>({google:'Google Maps',serper:'Serper (Google Maps)',tomtom:'TomTom',here:'HERE',yelp:'Yelp',osm:'OpenStreetMap'})[f]||f;
+const NOME_FONTE=f=>({auto:'automática',google:'Google Maps',serper:'Serper (Google Maps)',tomtom:'TomTom',here:'HERE',yelp:'Yelp',osm:'OpenStreetMap'})[f]||f;
 const proFiltrados=()=>pros.itens.filter(x=>(!$('#pCel').checked||x.celular||x.whatsapp||(ehEUA()&&x.telefone))&&(!$('#pSem').checked||!x.site));
 function desenhaPros(){
   const L=proFiltrados(),T=pros.itens;
@@ -1115,7 +1115,7 @@ async function enriquecer(){
   const base=$('#pStatus').innerHTML;let feitos=0,achou=0;
   for(let i=0;i<alvo.length;i+=20){if(pros.lugar+pros.total!==id)return; // nova busca: para
     const lote=alvo.slice(i,i+20);$('#pStatus').innerHTML=base+'<br>🔎 procurando WhatsApp'+((pCfg?.google||pCfg?.serper)?' (sites + Google)':' nos sites')+'… '+feitos+'/'+alvo.length;
-    try{const r=await api('/api/prospeccao/enriquecer',{method:'POST',body:{pais:$('#fBusca').pais.value,itens:lote.map(x=>({id:x.id,site:x.site,nome:x.nome,endereco:x.endereco,cidade:x.cidade}))}});
+    try{const r=await api('/api/prospeccao/enriquecer',{method:'POST',body:{pais:$('#fBusca').pais.value,itens:lote.map(x=>({id:x.id,site:x.site,nome:x.nome,endereco:x.endereco,cidade:x.cidade,telefone:x.telefone}))}});
       lote.forEach(x=>{const c=r[x.id];x.doSite=true;if(!c)return;
         if(c.telefone&&(!x.telefone||(c.celular&&!x.celular))){x.telefone=c.telefone;x.celular=c.celular;x.whatsapp=c.whatsapp;x.telSite=c.google?'google':'site';achou++}
         x.site=x.site||c.site||null;
@@ -1158,7 +1158,7 @@ $('#pUf').onchange=()=>{try{localStorage.setItem('pUf',$('#pUf').value)}catch(e)
 const ehBrasil=()=>/^bra[sz]il$/i.test(semAcento($('#fBusca').pais.value.trim()));
 const ehEUA=()=>/^(estados unidos|eua|usa|united states)$/i.test(semAcento($('#fBusca').pais.value.trim()));
 function mudouPais(){const br=ehBrasil(),us=ehEUA();$('#pUf').hidden=!br;$('#pUfUs').hidden=!us;$('#pEstadoTxt').hidden=br||us;
-  const fonte=$('#pFonte');if(us&&pCfg?.serperMaps)fonte.value='serperMaps';else if(us&&pCfg?.yelp)fonte.value='yelp';else if(!us&&fonte.value==='yelp')fonte.value=['serperMaps','tomtom','here','google'].find(id=>pCfg?.[id])||'osm';
+  const fonte=$('#pFonte');if(!us&&fonte.value==='yelp')fonte.value='auto';
   $('#pCel').parentElement.querySelector('span').textContent=us?'só com telefone':'só com celular/WhatsApp';
   if(br)cidadesDo($('#pUf').value);else if(us)cidadesUS($('#pUfUs').value);else{$('#pCidades').innerHTML='';$('#pCidade').placeholder='Cidade'}
   try{localStorage.setItem('pPais',$('#fBusca').pais.value)}catch(e){}
@@ -1176,10 +1176,10 @@ $('#fBusca').onsubmit=async e=>{e.preventDefault();const f=e.target,b=$('#bBusca
   try{const q=new URLSearchParams({nicho:f.nicho.value,termo:f.termo.value,pais:f.pais.value,estado,cidade:f.cidade.value,fonte:f.fonte.value});
     const r=await api('/api/prospeccao?'+q);r.itens.forEach(x=>x.cidade=x.cidade||f.cidade.value||null);pros={...r,idioma:idiomaDoPais(f.pais.value),sel:new Set()};desenhaPros();if(r.uso){window.SESSAO.uso=r.uso;mostraUso(r.uso)}
     enriquecer();
-    const osm=r.fonte==='osm',vis=proFiltrados().length;
+    const osm=r.fonte==='osm'||(r.fontes||[]).join()==='osm',nomes=r.fontes?.length?r.fontes.map(NOME_FONTE).join(' + '):NOME_FONTE(r.fonte),vis=proFiltrados().length;
     if(!r.total)pStatus('Nenhum estabelecimento encontrado em '+esc(r.lugar||'')+'.'+(osm?'<br>O OpenStreetMap tem poucos dados em muitas cidades. Use <b>TomTom</b>, <b>HERE</b> ou <b>Google Maps</b> (chaves no Worker) para listas bem mais completas.':' Tente outra palavra, um nicho parecido ou outra fonte.'),false);
     else if(!vis)pStatus(r.total+' encontrados, mas <b>todos foram escondidos pelos filtros</b> (“só com WhatsApp” / “só sem site”). Desmarque um filtro para ver.'+(r.itens.filter(x=>x.telefone).length<r.total*.2?'<br>Dica: a fonte trouxe poucos telefones. '+(f.termo.value?'Apague a palavra-chave e busque só pelo nicho, ou ':'')+'use o botão “🔎 achar WhatsApp” em cada resultado.':''));
-    else pStatus(r.total+' encontrados'+(vis<r.total?' · '+vis+' aparecendo com os filtros':'')+' · fonte '+NOME_FONTE(r.fonte)+(osm?' (dados limitados)':'')+(r.aviso?'<br>⚠️ '+esc(r.aviso):''));
+    else pStatus(r.total+' encontrados'+(vis<r.total?' · '+vis+' aparecendo com os filtros':'')+' · fonte '+esc(nomes)+(osm?' (dados limitados: com a chave do Google Maps, HERE ou TomTom no Worker a lista fica bem mais completa)':'')+(r.aviso?'<br>⚠️ '+esc(r.aviso):''));
   }catch(x){pStatus(esc(x.erro||'Erro na busca. Tente de novo.'),true)}finally{b.disabled=false;b.querySelector('span').textContent='Buscar estabelecimentos'}};
 $('#pTodos').onclick=()=>{const L=proFiltrados(),todos=L.every(x=>pros.sel.has(x.id));L.forEach(x=>todos?pros.sel.delete(x.id):pros.sel.add(x.id));desenhaPros()};
 const selecionados=()=>{const L=proFiltrados().filter(x=>pros.sel.has(x.id));return L.length?L:[]};
