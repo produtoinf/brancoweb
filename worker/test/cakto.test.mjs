@@ -12,7 +12,7 @@ globalThis.caches = { default: { match: async () => undefined, put: async () => 
 const chamadas = [];
 globalThis.fetch = async u => { u = String(u); chamadas.push(u); return u.includes('/token/') ? Response.json({ access_token: 't', expires_in: 3600 }) : Response.json({ status: 'canceled' }); };
 const w = (await import(arq)).default, B = 'https://painel.teste', SEG = 'segredo-teste';
-const env = { DB: novoD1(), ADMIN_SENHA: 'teste-123', CAKTO_WEBHOOK_SECRET: SEG, CAKTO_OFERTAS: '{"start_mensal":"of-sm","pro_mensal":"of-pm","start_anual":"of-sa"}', CAKTO_CLIENT_ID: 'i', CAKTO_CLIENT_SECRET: 's' };
+const env = { DB: novoD1(), ADMIN_SENHA: 'teste-123', CAKTO_WEBHOOK_SECRET: SEG, CAKTO_OFERTAS: '{"start_mensal":"of-sm","pro_mensal":"of-pm_15460","start_anual":"of-sa"}', CAKTO_CLIENT_ID: 'i', CAKTO_CLIENT_SECRET: 's' };
 let falhou = 0; const ok = (n, c) => { if (!c) falhou++; process.stdout.write((c ? '  ✓ ' : '  ✗ ') + n + '\n'); };
 console.log = () => {}; // esconde os e-mails simulados
 const manda = async (m, c, corpo, h = {}) => { const r = await w.fetch(new Request(B + c, { method: m, headers: { 'Content-Type': 'application/json', Origin: B, ...h }, body: corpo }), env, { waitUntil() {}, passThroughOnException() {} });
@@ -55,5 +55,8 @@ ok('anual parcelado libera por 1 ano', a.uso.plano === 'start' && a.atual.period
 env.DB._db.exec("UPDATE assinaturas SET proximo_pagamento = datetime('now','-1 hour') WHERE status = 'ativa'");
 a = await assin();
 ok('depois de 1 ano o acesso acaba sozinho', a.uso.plano === 'teste' && a.uso.testeAcabou === true && (await api('GET', '/api/prospeccao?nicho=pizzaria&cidade=Curitiba&fonte=osm')).status !== 200);
+
+await hook('purchase_approved', { id: 'p6', status: 'paid', amount: 59.9, paidAt: new Date().toISOString(), offer: { id: 'of-pm' }, customer: { email: 'ana@exemplo.com' }, subscription: { id: 'sub2' } });
+ok('link direto (sem passar pelo painel) acha a conta pelo e-mail e o plano pela oferta', (await assin()).uso.plano === 'pro');
 
 process.stdout.write(falhou ? `\n${falhou} falha(s)\n` : '\ntudo certo\n'); process.exit(falhou ? 1 : 0);

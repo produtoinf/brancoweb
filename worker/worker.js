@@ -663,7 +663,7 @@ const caktoConfigurado = env => !!(env.CAKTO_WEBHOOK_SECRET && Object.keys(cakto
 const caktoOfertaDe = (env, plano, periodo) => caktoOfertas(env)[plano + '_' + periodo] || null;
 function caktoPlanoDaOferta(env, ofertaId) {
   for (const [k, v] of Object.entries(caktoOfertas(env))) {
-    if (String(v) !== String(ofertaId)) continue;
+    if (String(v).split('_')[0] !== String(ofertaId).split('_')[0]) continue; // o link vem como OFERTA_CHECKOUT; o webhook manda s\u00f3 a oferta
     const [plano, periodo] = k.split('_');
     if (PLANOS[plano] && plano !== 'teste' && PERIODOS[periodo]) return { plano, periodo };
   }
