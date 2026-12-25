@@ -230,6 +230,11 @@ async function sessao(req, db) {
     WHERE s.token = ? AND s.criado_em > datetime('now','-30 days')`).bind(t).first();
   if (!s || !s.conta_id || !s.cnome) return null;
   if (s.usuario_id && !s.papel) return null; // usu\u00e1rio removido da conta
+  // plano pago de uma vez (anual parcelado no cart\u00e3o): n\u00e3o renova sozinho nem recebe aviso da Cakto, ent\u00e3o o acesso acaba aqui quando o per\u00edodo termina
+  if (s.plano !== 'teste' && s.conta_id !== CONTA_SITE) {
+    const a = await db.prepare("SELECT * FROM assinaturas WHERE conta_id = ? AND gateway = 'cakto' AND gateway_id IS NULL AND status = 'ativa' AND proximo_pagamento < datetime('now') LIMIT 1").bind(s.conta_id).first();
+    if (a) { await encerraAssinatura(db, a); Object.assign(s, await db.prepare('SELECT plano, status, teste_ate FROM contas WHERE id = ?').bind(s.conta_id).first()); }
+  }
   const dono = !s.usuario_id; // sess\u00e3o antiga pela ADMIN_SENHA: dono da conta 1
   return { conta: s.conta_id, contaNome: s.cnome, plano: s.plano, status: s.status, testeAte: s.teste_ate, usuario: s.usuario_id, email: s.email, nome: s.unome,
     papel: dono ? 'dono' : s.papel, admin: dono ? s.conta_id === CONTA_SITE : !!s.admin_saas, verificado: dono ? true : !!s.verificado };

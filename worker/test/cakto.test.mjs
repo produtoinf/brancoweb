@@ -12,7 +12,7 @@ globalThis.caches = { default: { match: async () => undefined, put: async () => 
 const chamadas = [];
 globalThis.fetch = async u => { u = String(u); chamadas.push(u); return u.includes('/token/') ? Response.json({ access_token: 't', expires_in: 3600 }) : Response.json({ status: 'canceled' }); };
 const w = (await import(arq)).default, B = 'https://painel.teste', SEG = 'segredo-teste';
-const env = { DB: novoD1(), ADMIN_SENHA: 'teste-123', CAKTO_WEBHOOK_SECRET: SEG, CAKTO_OFERTAS: '{"start_mensal":"of-sm","pro_mensal":"of-pm"}', CAKTO_CLIENT_ID: 'i', CAKTO_CLIENT_SECRET: 's' };
+const env = { DB: novoD1(), ADMIN_SENHA: 'teste-123', CAKTO_WEBHOOK_SECRET: SEG, CAKTO_OFERTAS: '{"start_mensal":"of-sm","pro_mensal":"of-pm","start_anual":"of-sa"}', CAKTO_CLIENT_ID: 'i', CAKTO_CLIENT_SECRET: 's' };
 let falhou = 0; const ok = (n, c) => { if (!c) falhou++; process.stdout.write((c ? '  ✓ ' : '  ✗ ') + n + '\n'); };
 console.log = () => {}; // esconde os e-mails simulados
 const manda = async (m, c, corpo, h = {}) => { const r = await w.fetch(new Request(B + c, { method: m, headers: { 'Content-Type': 'application/json', Origin: B, ...h }, body: corpo }), env, { waitUntil() {}, passThroughOnException() {} });
@@ -46,5 +46,14 @@ ok('atraso trava a conta', (await assin()).contaStatus === 'inadimplente');
 await hook('subscription_late_recovered', pedido('p4'));
 ok('pagou o atraso, volta', (await assin()).contaStatus === 'ativa');
 ok('cancelar no painel cancela na Cakto', (await api('POST', '/api/assinatura/cancelar')).status === 200 && chamadas.some(u => u.endsWith('/subscriptions/sub1/cancel/')));
+
+// anual pago de uma vez (parcelado no cartão): sem assinatura na Cakto, vale 1 ano e acaba sozinho
+const cb2 = new URL((await api('POST', '/api/assinatura/criar', { plano: 'start', periodo: 'anual' })).d.url).searchParams.get('callback');
+await hook('purchase_approved', { id: 'p5', status: 'paid', amount: 358.8, paidAt: new Date().toISOString(), callback: cb2, offer: { id: 'of-sa' }, customer: { email: 'ana@exemplo.com' }, subscription: null });
+a = await assin(); const dias = (new Date(a.atual.proximo_pagamento.replace(' ', 'T') + 'Z') - Date.now()) / 864e5;
+ok('anual parcelado libera por 1 ano', a.uso.plano === 'start' && a.atual.periodo === 'anual' && Math.round(dias) === 365);
+env.DB._db.exec("UPDATE assinaturas SET proximo_pagamento = datetime('now','-1 hour') WHERE status = 'ativa'");
+a = await assin();
+ok('depois de 1 ano o acesso acaba sozinho', a.uso.plano === 'teste' && a.uso.testeAcabou === true && (await api('GET', '/api/prospeccao?nicho=pizzaria&cidade=Curitiba&fonte=osm')).status !== 200);
 
 process.stdout.write(falhou ? `\n${falhou} falha(s)\n` : '\ntudo certo\n'); process.exit(falhou ? 1 : 0);
