@@ -681,10 +681,14 @@ function kpi(o){return '<div class="kpi fade"><div class="top"><span class="labe
 
 /* ---------- LOGIN + fundo "grade de dados" ---------- */
 function telaLogin(s){
+  // link da página de vendas (/admin?criar): já abre no cadastro
+  const novo=s?.cadastro!==false&&new URLSearchParams(location.search).has('criar');
+  if(novo){const L1=$('.en__l1'),L2=$('.en__l2');L1.textContent='Crie sua conta.';L2.textContent='7 dias grátis.';$('#enTitulo').setAttribute('aria-label','Crie sua conta. 7 dias grátis.');$('.en__sub').textContent='Sem cartão. Inclui 30 empresas para você testar a busca.';$('.en__card .label').textContent='( teste grátis )'}
   $('#login').hidden=false;mar();entradaFx();
   const L=$('#login'),err=x=>{$('#erroLogin').textContent=x?.erro||'Não deu certo. Tente de novo.';L.classList.remove('erro');void L.offsetWidth;L.classList.add('erro')};
-  const mostra=id=>{['fSenha','fCadastro','fEsqueci','fRedefinir'].forEach(f=>$('#'+f).hidden=f!==id);$('#erroLogin').textContent='';$('#'+id).querySelector('input')?.focus()};
+  const mostra=id=>{['fSenha','fCadastro','fEsqueci','fRedefinir'].forEach(f=>$('#'+f).hidden=f!==id);$('#erroLogin').textContent='';$('.en__card h2').textContent={fCadastro:'Criar conta',fEsqueci:'Recuperar senha',fRedefinir:'Nova senha'}[id]||'Entrar no painel';$('#'+id).querySelector('input')?.focus()};
   $('#lCriar').hidden=s?.cadastro===false;
+  if(novo)mostra('fCadastro');
   $('#lCriar').onclick=e=>{e.preventDefault();mostra('fCadastro')};$('#lEsqueci').onclick=e=>{e.preventDefault();mostra('fEsqueci')};
   $('#lVoltar').onclick=$('#lVoltar2').onclick=e=>{e.preventDefault();mostra('fSenha')};
   $('#fSenha').onsubmit=async ev=>{ev.preventDefault();
