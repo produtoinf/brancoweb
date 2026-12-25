@@ -23,6 +23,7 @@ const api = (m, c, b) => manda(m, c, b && JSON.stringify(b), { Cookie: ck });
 const assin = async () => (await api('GET', '/api/assinatura')).d;
 const hook = (evento, data, extra = {}) => manda('POST', '/webhook/cakto', JSON.stringify({ event: evento, secret: SEG, data, ...extra }));
 
+{ const u = (await assin()).uso; ok('teste grátis: 30 empresas, válidas por 1 dia', u.limite === 30 && !u.testeAcabou && Math.abs(new Date(u.testeAte.replace(' ', 'T') + 'Z') - Date.now() - 864e5) < 6e4); }
 ok('conta nova começa no teste e vê a cobrança configurada', (await assin()).uso.plano === 'teste' && (await assin()).configurado === true);
 const link = (await api('POST', '/api/assinatura/criar', { plano: 'start', periodo: 'mensal' })).d.url, cb = new URL(link).searchParams.get('callback');
 ok('gera o link de pagamento da oferta certa', link.startsWith('https://pay.cakto.com.br/of-sm?callback=') && !!cb);

@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Painel Branco: encontre empresas e chame no WhatsApp</title>
+<meta name="description" content="Busque empresas por nicho e cidade, veja quem não tem site e chame no WhatsApp com a mensagem pronta. Teste grátis com 30 empresas, sem cartão.">
+<meta name="theme-color" content="#0a0a0b">
+<meta property="og:title" content="Encontre empresas e chame no WhatsApp"><meta property="og:description" content="Teste grátis com 30 empresas, sem cartão."><meta property="og:type" content="website"><meta property="og:url" content="https://produtoinf.github.io/brancoweb/painel/">
+<link rel="icon" href="../img/logo-3d.webp" type="image/webp">
+<link rel="preload" href="../fonts/Inter-ExtraLight.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+@font-face{font-family:"Inter Branco";src:url("../fonts/Inter-ExtraLight.woff2") format("woff2");font-weight:200;font-display:swap}
+:root{--bg:#0a0a0b;--fg:#f5f5f6;--mute:#a1a1a8;--line:#242427;--card:#111113;--ok:#7ee2a8;--hot:#ff8a55;--pad:clamp(20px,4vw,56px);--sans:"Inter","Helvetica Neue",Arial,sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,monospace}
+*{box-sizing:border-box}html{color-scheme:dark;scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 16px/1.6 var(--sans);-webkit-font-smoothing:antialiased;padding-bottom:env(safe-area-inset-bottom)}
+h1,h2,h3,p,ul,ol{margin:0;padding:0}ul,ol{list-style:none}a{color:inherit;text-decoration:none}img{display:block;max-width:100%;height:auto}button{font:inherit;color:inherit;cursor:pointer}
+[hidden]{display:none!important}:focus-visible{outline:2px solid #fff;outline-offset:4px;border-radius:9px}
+.w{max-width:1120px;margin:0 auto;padding-inline:var(--pad)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border-radius:10px;border:1px solid var(--fg);background:var(--fg);color:#0a0a0b;font:600 16px/1 var(--sans);transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 14px 32px -12px rgba(255,255,255,.5)}
+.btn--g{background:none;color:var(--fg);border-color:#3a3a40}.btn--g:hover{box-shadow:none;border-color:var(--fg)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:18px}
+.top a:first-child{display:flex;align-items:center;gap:10px}.top__l{font:500 15px var(--sans);color:var(--mute);padding:10px 0}.top__l:hover{color:var(--fg)}
+h1,h2{font-family:"Inter Branco","Inter","Helvetica Neue",Arial,sans-serif;font-weight:200;letter-spacing:-.035em;text-wrap:balance}
+h1{font-size:clamp(2.7rem,4.9vw,4.1rem);line-height:1.05}h1 span{display:block;color:#b9b9bf}
+h2{font-size:clamp(2rem,4.2vw,3.3rem);line-height:1.1}
+.capa{position:relative;overflow:hidden;background:radial-gradient(60% 50% at 75% 0,#1b1b1f 0,transparent 75%)}
+.capa::before{content:"";position:absolute;inset:0;background:radial-gradient(rgba(255,255,255,.055) 1px,transparent 1.2px) 0 0/22px 22px;-webkit-mask-image:linear-gradient(#000 40%,transparent);mask-image:linear-gradient(#000 40%,transparent);pointer-events:none}
+.capa>*{position:relative}
+.capa__g{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(32px,5vw,72px);align-items:center;padding-block:clamp(28px,6vh,72px) clamp(56px,9vh,104px)}
+.sub{margin-top:22px;max-width:33em;color:var(--mute);font-size:clamp(16px,1.35vw,18px)}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}.mini{margin-top:16px;font-size:14px;color:var(--mute)}
+/* busca de exemplo */
+.bx{border:1px solid var(--line);border-radius:16px;background:var(--card);box-shadow:0 40px 90px -50px #000;overflow:hidden}
+.bx__f{display:grid;grid-template-columns:1fr 1fr auto;gap:10px;padding:16px;border-bottom:1px solid var(--line)}
+.bx__c{min-width:0;padding:8px 12px;border:1px solid var(--line);border-radius:10px}.bx__c small{display:block;font-size:12px;line-height:1.4;color:var(--mute)}
+.bx__c b{display:block;font-weight:500;font-size:15px;line-height:1.4;min-height:1.4em;white-space:nowrap;overflow:hidden}
+.bx__b{display:grid;place-items:center;padding:0 16px;border-radius:10px;background:var(--fg);color:#0a0a0b;font-weight:600;font-size:14px;transition:transform .15s}.bx__b.ap{transform:scale(.94)}
+.bx li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 16px;border-bottom:1px solid var(--line);transition:opacity .45s,transform .45s}
+.bx li b{display:block;font-weight:500;font-size:15px;line-height:1.35}.bx li small{font-size:13px;color:var(--mute)}
+.bx.esp li{opacity:0;transform:translateY(8px)}
+.tg{flex:none;font-size:12.5px;font-weight:500;padding:4px 9px;border-radius:7px;background:rgba(255,138,85,.13);color:var(--hot)}.tg--s{background:rgba(255,255,255,.06);color:var(--mute)}
+.bx__r{display:flex;justify-content:space-between;gap:10px;padding:12px 16px;font-size:13px;color:var(--mute)}
+section{padding-block:clamp(64px,10vh,120px);border-top:1px solid var(--line)}
+.lead{margin-top:16px;max-width:38em;color:var(--mute)}
+/* telas */
+.tl{display:grid;gap:clamp(56px,9vh,104px);margin-top:clamp(40px,7vh,72px)}
+.tl li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,320px);gap:clamp(28px,6vw,88px);align-items:center;justify-content:space-between}
+.tl li:nth-child(even) .fone{order:-1}.tl li:nth-child(even){grid-template-columns:minmax(0,320px) minmax(0,1fr)}
+.tl h3{font:500 clamp(1.35rem,2.2vw,1.8rem)/1.25 var(--sans);letter-spacing:-.02em}.tl p{margin-top:12px;max-width:32em;color:var(--mute)}
+.fone{border:1px solid #2e2e33;border-radius:34px;padding:9px;background:#161618;box-shadow:0 40px 80px -50px #000}
+.fone img{border-radius:26px;width:100%}
+.obs{margin-top:36px;font-size:14px;color:var(--mute)}
+/* planos */
+.seg{display:inline-flex;margin-top:28px;padding:4px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.seg button{min-height:44px;padding:0 18px;border:0;border-radius:9px;background:none;color:var(--mute);font-weight:500;font-size:15px}.seg button[aria-pressed=true]{background:var(--fg);color:#0a0a0b}
+.pl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:24px}
+.pl li{display:flex;flex-direction:column;padding:26px 24px;border:1px solid var(--line);border-radius:16px;background:var(--card)}
+.pl h3{font:500 1.15rem/1.3 var(--sans)}.pl .q{color:var(--mute);font-size:15px;margin-top:4px}
+.pr{margin-top:22px;font:200 2.7rem/1 "Inter Branco","Inter",sans-serif;letter-spacing:-.04em;white-space:nowrap}.pr small{font:400 15px var(--sans);letter-spacing:0;color:var(--mute)}
+.pn{margin-top:10px;min-height:3.2em;font-size:14px;color:var(--mute)}
+.pl .n{margin:18px 0 24px;padding-top:18px;border-top:1px solid var(--line);font-size:15px}.pl .n b{font-weight:600}
+.pl .btn{margin-top:auto}
+.inc{margin-top:28px;display:flex;flex-wrap:wrap;gap:8px 26px;color:var(--mute);font-size:15px}.inc li::before{content:"✓";color:var(--ok);margin-right:8px}
+/* perguntas */
+.fq{margin-top:32px;border-top:1px solid var(--line);max-width:800px}.fq details{border-bottom:1px solid var(--line)}
+.fq summary{display:flex;justify-content:space-between;gap:20px;padding:19px 0;cursor:pointer;font-weight:500;list-style:none}.fq summary::-webkit-details-marker{display:none}
+.fq summary::after{content:"+";color:var(--mute);font-size:22px;line-height:1.1}.fq details[open] summary::after{content:"–"}.fq p{padding:0 32px 20px 0;color:var(--mute)}
+.fim{text-align:center}.fim .acts{justify-content:center}
+footer{border-top:1px solid var(--line);padding-block:26px;font-size:14px;color:var(--mute)}footer .w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px}footer a{display:inline-block;padding:6px 0}footer a:hover{color:var(--fg)}
+.fixo{display:none}
+@media(max-width:820px){
+ .capa__g{grid-template-columns:minmax(0,1fr)}
+ .tl li,.tl li:nth-child(even){grid-template-columns:minmax(0,1fr);gap:26px}.tl li:nth-child(even) .fone{order:0}.fone{max-width:300px;width:100%;margin-inline:auto}
+ .pl{grid-template-columns:minmax(0,1fr)}.pn{min-height:0}
+ .fixo{display:block;position:fixed;inset:auto 0 0;z-index:9;padding:12px var(--pad) calc(12px + env(safe-area-inset-bottom));background:rgba(10,10,11,.92);border-top:1px solid var(--line);transform:translateY(110%);visibility:hidden;transition:transform .3s,visibility .3s}
+ .fixo.on{transform:none;visibility:visible}.fixo .btn{width:100%}footer{padding-bottom:100px}
+}
+@media(max-width:480px){.acts .btn{width:100%}.bx__f{grid-template-columns:1fr 1fr}.bx__b{grid-column:1/-1;min-height:42px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style></head><body>
+<div class="capa">
+ <header class="top w"><a href="../" aria-label="Branco, site da agência"><img src="../img/logo-3d.webp" width="30" height="30" alt=""><img src="../img/branco-3d.webp" width="96" height="20" alt="BRANCO"></a><a class="top__l" href="https://branco-admin.brancowebs.workers.dev/admin">Já tenho conta</a></header>
+ <main class="w capa__g">
+  <div>
+   <h1>Ache empresas. <span>Chame no WhatsApp.</span></h1>
+   <p class="sub">Escolha o nicho e a cidade. O painel lista as empresas, mostra quem ainda não tem site e abre o WhatsApp com a mensagem pronta.</p>
+   <div class="acts" id="acoes"><a class="btn" data-criar href="https://branco-admin.brancowebs.workers.dev/admin?criar">Testar com 30 empresas grátis</a><a class="btn btn--g" href="#planos">Ver preços</a></div>
+   <p class="mini">Sem cartão. O teste vale por 1 dia.</p>
+  </div>
+  <div class="bx" id="bx" role="img" aria-label="Exemplo de busca: empresas de um nicho em uma cidade, com aviso de quem não tem site">
+   <div class="bx__f"><div class="bx__c"><small>Nicho</small><b id="bN">Barbearia</b></div><div class="bx__c"><small>Cidade</small><b id="bC">Curitiba</b></div><div class="bx__b" id="bB">Buscar</div></div>
+   <ul id="bL"><li><div><b>Barbearia Navalha</b><small>★ 4,8 · celular</small></div><span class="tg">sem site</span></li><li><div><b>Corte &amp; Cia</b><small>★ 4,6 · celular</small></div><span class="tg tg--s">tem site</span></li><li><div><b>Barba Real</b><small>★ 4,9 · fixo</small></div><span class="tg">sem site</span></li><li><div><b>Studio do Corte</b><small>★ 4,5 · celular</small></div><span class="tg">sem site</span></li></ul>
+   <div class="bx__r"><span>Exemplo com empresas fictícias</span></div>
+  </div>
+ </main>
+</div>
+
+<section><div class="w">
+ <h2>Da busca até a resposta</h2>
+ <p class="lead">Feito para quem vende site, tráfego, design ou qualquer serviço para empresas.</p>
+ <ol class="tl">
+  <li><div><h3>Busque por nicho e cidade</h3><p>Dentista em Curitiba, restaurante em Lisboa, oficina em Miami. A lista vem com nome, endereço e, quando a empresa divulga, telefone, site e Instagram. Você pode filtrar só quem não tem site e exportar a lista.</p></div><div class="fone"><img src="img/busca.webp" width="640" height="1313" loading="lazy" alt="Tela de prospecção no celular com uma lista de dentistas, telefone e etiqueta de WhatsApp"></div></li>
+  <li><div><h3>Mande a mensagem sem digitar</h3><p>O painel preenche o texto com o nome da empresa e abre a conversa no seu WhatsApp. Você confere e toca em enviar, uma empresa depois da outra.</p></div><div class="fone"><img src="img/mensagem.webp" width="640" height="1313" loading="lazy" alt="Tela com a mensagem pronta e o botão Enviar no WhatsApp"></div></li>
+  <li><div><h3>Saiba quem chamar de novo</h3><p>Quem não respondeu volta para a sua lista em 2, 7 e 15 dias. Você vê quem respondeu, quem recebeu proposta e quanto está em negociação.</p></div><div class="fone"><img src="img/follow.webp" width="640" height="1313" loading="lazy" alt="Tela de follow-up com quem chamar hoje, taxa de resposta e valor em negociação"></div></li>
+ </ol>
+ <p class="obs">Telas reais do painel, com dados de exemplo.</p>
+</div></section>
+
+<section id="planos"><div class="w">
+ <h2>Preços</h2>
+ <p class="lead">Comece pelo teste grátis. Depois, escolha pelo número de empresas que você quer buscar por mês.</p>
+ <div class="seg" role="group" aria-label="Forma de pagamento"><button type="button" data-p="m" aria-pressed="true">Mensal</button><button type="button" data-p="a" aria-pressed="false">Anual, 2 meses grátis</button></div>
+ <ul class="pl">
+  <li><h3>Start</h3><p class="q">Para começar a prospectar</p><p class="pr"><span data-m="R$ 29,90" data-a="R$ 299">R$ 29,90</span> <small data-m="por mês" data-a="por ano">por mês</small></p><p class="pn" data-m="Cancele quando quiser." data-a="Economize R$ 59,80 à vista. Ou em até 12x no cartão, com juros.">Cancele quando quiser.</p><p class="n"><b>200 empresas</b> por mês</p><a class="btn btn--g" data-criar href="https://branco-admin.brancowebs.workers.dev/admin?criar">Testar grátis</a></li>
+  <li><h3>Pro</h3><p class="q">Para prospectar toda semana</p><p class="pr"><span data-m="R$ 59,90" data-a="R$ 599">R$ 59,90</span> <small data-m="por mês" data-a="por ano">por mês</small></p><p class="pn" data-m="Cancele quando quiser." data-a="Economize R$ 119,80 à vista. Ou em até 12x no cartão, com juros.">Cancele quando quiser.</p><p class="n"><b>1.500 empresas</b> por mês</p><a class="btn" data-criar href="https://branco-admin.brancowebs.workers.dev/admin?criar">Testar grátis</a></li>
+  <li><h3>Agency</h3><p class="q">Para quem prospecta em volume</p><p class="pr"><span data-m="R$ 119,90" data-a="R$ 1.199">R$ 119,90</span> <small data-m="por mês" data-a="por ano">por mês</small></p><p class="pn" data-m="Cancele quando quiser." data-a="Economize R$ 239,80 à vista. Ou em até 12x no cartão, com juros.">Cancele quando quiser.</p><p class="n"><b>4.000 empresas</b> por mês</p><a class="btn btn--g" href="https://wa.me/5541998999574?text=Oi!%20Quero%20saber%20do%20plano%20Agency%20do%20painel." target="_blank" rel="noopener">Falar no WhatsApp</a></li>
+ </ul>
+ <ul class="inc"><li>Mensagens prontas</li><li>Lembretes de retorno</li><li>Exportar a lista</li><li>Funciona no celular</li></ul>
+</div></section>
+
+<section><div class="w">
+ <h2>Dúvidas</h2>
+ <div class="fq">
+  <details><summary>Preciso colocar cartão para testar?</summary><p>Não. Você cria a conta com e-mail e senha e já pode buscar. O pagamento só acontece se você escolher um plano.</p></details>
+  <details><summary>O que acontece quando o teste acaba?</summary><p>Nada é cobrado. As buscas param depois de 1 dia ou de 30 empresas, o que vier primeiro, e os contatos que você salvou continuam no painel. Para buscar mais, escolha um plano.</p></details>
+  <details><summary>O painel manda mensagem sozinho?</summary><p>Não. Ele abre o seu WhatsApp com o texto pronto e quem envia é você. Disparo automático para quem não te conhece costuma fazer o WhatsApp bloquear o número.</p></details>
+  <details><summary>Toda empresa vem com telefone?</summary><p>Não. O painel mostra o que a empresa divulga em mapas e guias públicos, e algumas não informam o número. Isso varia conforme o nicho e a cidade.</p></details>
+  <details><summary>Funciona fora do Brasil?</summary><p>Sim. Dá para buscar também nos Estados Unidos, em Portugal, na Espanha e em outros países.</p></details>
+  <details><summary>Como eu pago?</summary><p>O pagamento é feito pela Cakto e você não precisa ter conta lá. O plano é liberado no painel depois que o pagamento é aprovado.</p></details>
+  <details><summary>E se eu me arrepender da compra?</summary><p>Você tem 7 dias depois da compra para desistir e receber o dinheiro de volta. É só chamar no WhatsApp.</p></details>
+ </div>
+</div></section>
+
+<section class="fim"><div class="w"><h2>Faça sua primeira busca agora</h2><div class="acts"><a class="btn" data-criar href="https://branco-admin.brancowebs.workers.dev/admin?criar">Testar com 30 empresas grátis</a></div><p class="mini">Sem cartão. O teste vale por 1 dia.</p></div></section>
+<footer><div class="w"><span>© 2026 Branco</span><span><a href="https://wa.me/5541998999574" target="_blank" rel="noopener">WhatsApp</a> &nbsp; <a href="../">Site da agência</a></span></div></footer>
+<div class="fixo" id="fixo"><a class="btn" data-criar href="https://branco-admin.brancowebs.workers.dev/admin?criar">Testar com 30 empresas grátis</a></div>
+
+<script>
+(()=>{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+/* preço mensal / anual */
+$$('.seg button').forEach(b=>b.onclick=()=>{const p=b.dataset.p;$$('.seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));$$('.pl [data-m]').forEach(e=>e.textContent=e.dataset[p])});
+/* botão fixo no celular: aparece depois que o primeiro botão sai da tela */
+if('IntersectionObserver'in window)new IntersectionObserver(e=>$('#fixo').classList.toggle('on',!e[0].isIntersecting&&e[0].boundingClientRect.top<0)).observe($('#acoes'));
+/* busca de exemplo digitando */
+const EX=[['Barbearia','Curitiba',[['Barbearia Navalha','4,8 · celular',0],['Corte & Cia','4,6 · celular',1],['Barba Real','4,9 · fixo',0],['Studio do Corte','4,5 · celular',0]]],
+ ['Dentista','São Paulo',[['Clínica Sorriso Feliz','4,8 · celular',0],['OdontoVida','4,6 · celular',1],['Studio Dental','4,7 · celular',0],['Sorrir Mais','4,5 · fixo',0]]],
+ ['Restaurante','Lisboa',[['Tasca da Esquina Azul','4,7 · telemóvel',0],['Casa do Bairro','4,4 · fixo',0],['Sabor & Mar','4,6 · telemóvel',1],['Cantinho da Avó','4,9 · fixo',0]]]];
+const cx=$('#bx'),L=$('#bL'),esp=t=>new Promise(r=>setTimeout(r,t));let vis=true;
+if('IntersectionObserver'in window)new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(cx);
+const digita=async(el,t)=>{for(let i=1;i<=t.length;i++){el.textContent=t.slice(0,i);await esp(55)}};
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)(async()=>{for(let i=1;;i=(i+1)%EX.length){
+  await esp(4200);while(!vis||document.hidden)await esp(500);
+  const [n,c,l]=EX[i];cx.classList.add('esp');await esp(350);$('#bN').textContent='';$('#bC').textContent='';
+  await digita($('#bN'),n);await digita($('#bC'),c);$('#bB').classList.add('ap');await esp(160);$('#bB').classList.remove('ap');
+  [...L.children].forEach((li,k)=>{const [nome,inf,site]=l[k];li.querySelector('b').textContent=nome;li.querySelector('small').textContent='★ '+inf;const t=li.querySelector('.tg');t.textContent=site?'tem site':'sem site';t.classList.toggle('tg--s',!!site);li.style.transitionDelay=k*90+'ms'});
+  await esp(250);cx.classList.remove('esp')}})();
+/* contador do painel: visitas e cliques no WhatsApp (mesmo formato do track.js) */
+let v=null;try{v=localStorage.getItem('bv')||(crypto.randomUUID?crypto.randomUUID():String(Math.random()).slice(2));localStorage.setItem('bv',v)}catch(e){}
+const q=new URLSearchParams(location.search),cs={ig:'instagram',fb:'facebook',gg:'google',wa:'whatsapp',tt:'tiktok',yt:'youtube'},k=Object.keys(cs).find(x=>q.has(x));
+let ref=null;try{if(document.referrer&&!document.referrer.includes(location.host))ref=new URL(document.referrer).hostname.replace('www.','')}catch(e){}
+const ev=tipo=>{try{fetch('https://branco-admin.brancowebs.workers.dev/t',{method:'POST',keepalive:true,headers:{'Content-Type':'text/plain'},body:JSON.stringify({v,tipo,p:location.pathname,o:q.get('utm_source')||(k&&cs[k])||ref,d:/Mobi|Android|iPhone/i.test(navigator.userAgent)?'Celular':'Computador'})}).catch(()=>{})}catch(e){}};
+try{if(!sessionStorage.getItem('bvis')){sessionStorage.setItem('bvis','1');ev('visita')}}catch(e){ev('visita')}
+document.addEventListener('click',e=>{if(e.target.closest('a[href*="wa.me"]'))ev('whatsapp')},true);
+})();
+</script></body></html>

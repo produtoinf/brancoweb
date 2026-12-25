@@ -210,17 +210,17 @@ ok('criar assinatura devolve o link do Mercado Pago', cr.ok && cr.url === 'https
 ok('a assinatura fica pendente até o pagamento', (await CC.get('/api/assinatura')).dados.atual.status === 'pendente');
 ok('assinante não é admin do MP: só o dono assina (B é membro? não — dono) → plano inválido dá 400', (await CC.post('/api/assinatura/criar', { plano: 'teste' })).status === 400);
 // o cliente paga: o MP autoriza e manda o webhook
-MPDB.pre_0.status = 'authorized'; MPDB.pre_0.next_payment_date = '2026-11-13T10:00:00.000-03:00';
+MPDB.pre_0.status = 'authorized'; MPDB.pre_0.next_payment_date = '2036-11-13T10:00:00.000-03:00';
 const wh = (tipo, id, extra = {}) => worker.fetch(new Request(BASE + '/webhook/mp', { method: 'POST', headers: { 'Content-Type': 'application/json', ...extra }, body: JSON.stringify({ type: tipo, data: { id }, action: 'updated', date_created: '2026-10-13T10:00:00Z' }) }), env);
 ok('webhook sem segredo configurado é aceito', (await wh('subscription_preapproval', 'pre_0')).status === 200);
 const sCa = (await CC.get('/api/sessao')).dados;
 ok('plano ativa na conta depois do webhook', sCa.conta.plano === 'start' && sCa.uso.limite === 200 && sCa.uso.testeAte === null);
-ok('próxima cobrança registrada', (await CC.get('/api/assinatura')).dados.atual.proximo_pagamento === '2026-11-13 10:00:00');
+ok('próxima cobrança registrada', (await CC.get('/api/assinatura')).dados.atual.proximo_pagamento === '2036-11-13 10:00:00');
 ok('webhook repetido não faz nada de errado (idempotente)', (await wh('subscription_preapproval', 'pre_0')).status === 200 && (await CC.get('/api/sessao')).dados.conta.plano === 'start');
 ok('webhook com id inventado não derruba nada', (await wh('subscription_preapproval', 'pre_999')).status === 200 && (await CC.get('/api/sessao')).dados.conta.plano === 'start');
 ok('cobrança aprovada entra no histórico', (await wh('subscription_authorized_payment', 'pag-pre_0-approved')).status === 200 && (await CC.get('/api/assinatura')).dados.cobrancas[0]?.status === 'approved');
 // troca de plano: nova assinatura; ao autorizar, a antiga é cancelada no MP
-const cr2 = (await CC.post('/api/assinatura/criar', { plano: 'pro' })).dados; MPDB.pre_1.status = 'authorized'; MPDB.pre_1.next_payment_date = '2026-11-13T10:00:00.000-03:00';
+const cr2 = (await CC.post('/api/assinatura/criar', { plano: 'pro' })).dados; MPDB.pre_1.status = 'authorized'; MPDB.pre_1.next_payment_date = '2036-11-13T10:00:00.000-03:00';
 await wh('subscription_preapproval', 'pre_1');
 ok('troca de plano ativa o novo e cancela o antigo no Mercado Pago', (await CC.get('/api/sessao')).dados.conta.plano === 'pro' && MPDB.pre_0.status === 'cancelled');
 // pagamento recusado seguido → MP pausa → conta inadimplente: busca trava, follow-up continua
@@ -234,7 +234,7 @@ ok('pagamento aprovado depois regulariza', (await CC.get('/api/sessao')).dados.u
 // cancelamento: volta para teste valendo até o fim do período pago
 ok('cancelar assinatura', (await CC.post('/api/assinatura/cancelar', {})).status === 200 && MPDB.pre_1.status === 'cancelled');
 const sC2 = (await CC.get('/api/sessao')).dados;
-ok('depois de cancelar: acesso continua até o fim do período pago', sC2.conta.plano === 'teste' && sC2.uso.testeAte === '2026-11-13 10:00:00' && sC2.uso.testeAcabou === false);
+ok('depois de cancelar: acesso continua até o fim do período pago', sC2.conta.plano === 'teste' && sC2.uso.testeAte === '2036-11-13 10:00:00' && sC2.uso.testeAcabou === false);
 // webhook assinado
 env.MP_WEBHOOK_SECRET = 'segredo';
 ok('com segredo configurado, webhook sem assinatura é recusado (401)', (await wh('subscription_preapproval', 'pre_1')).status === 401);
